@@ -1,0 +1,77 @@
+{
+  "replications": 10000,
+  "windows": 40,
+  "batch_size": 100,
+  "tau": 0.1,
+  "alpha": 0.05,
+  "seed": 204,
+  "scope": "Checkpoint crossings only; standalone alpha per method, not combined family allocation. Constant IID Bernoulli.",
+  "results": {
+    "boundary_null": {
+      "repeated_pointwise": {
+        "crossing_rate": 0.8062,
+        "mc_se": 0.003952740315274961,
+        "median_first_window_among_crossers": 13.0
+      },
+      "alpha_spending": {
+        "crossing_rate": 0.0348,
+        "mc_se": 0.0018327291125531892,
+        "median_first_window_among_crossers": 1.0
+      },
+      "mixture_e_process": {
+        "crossing_rate": 0.0091,
+        "mc_se": 0.0009495888584013611,
+        "median_first_window_among_crossers": 6.0
+      },
+      "normal_mixture_cs": {
+        "crossing_rate": 0.0,
+        "mc_se": 0.0,
+        "median_first_window_among_crossers": null
+      }
+    },
+    "safe_null": {
+      "repeated_pointwise": {
+        "crossing_rate": 0.0581,
+        "mc_se": 0.0023393244751423433,
+        "median_first_window_among_crossers": 21.0
+      },
+      "alpha_spending": {
+        "crossing_rate": 0.0005,
+        "mc_se": 0.0002235508890610816,
+        "median_first_window_among_crossers": 1.0
+      },
+      "mixture_e_process": {
+        "crossing_rate": 0.0,
+        "mc_se": 0.0,
+        "median_first_window_among_crossers": null
+      },
+      "normal_mixture_cs": {
+        "crossing_rate": 0.0,
+        "mc_se": 0.0,
+        "median_first_window_among_crossers": null
+      }
+    },
+    "persistent_alternative": {
+      "repeated_pointwise": {
+        "crossing_rate": 1.0,
+        "mc_se": 0.0,
+        "median_first_window_among_crossers": 2.0
+      },
+      "alpha_spending": {
+        "crossing_rate": 0.7967,
+        "mc_se": 0.0040245386070952285,
+        "median_first_window_among_crossers": 2.0
+      },
+      "mixture_e_process": {
+        "crossing_rate": 1.0,
+        "mc_se": 0.0,
+        "median_first_window_among_crossers": 4.0
+      },
+      "normal_mixture_cs": {
+        "crossing_rate": 1.0,
+        "mc_se": 0.0,
+        "median_first_window_among_crossers": 10.0
+      }
+    }
+  }
+}
