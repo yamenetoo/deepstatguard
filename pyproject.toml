@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "deepstatguard"
-version = "0.4.0"
+version = "0.5.0"
 description = "Statistical research guidance, model auditing and anytime risk monitoring"
 readme = "README.md"
 license = {file = "LICENSE"}
@@ -20,6 +20,7 @@ Issues = "https://github.com/yamenetoo/deepstatguard/issues"
 [project.optional-dependencies]
 test = ["pytest>=7"]
 torch = ["torch>=2"]
+jax = ["jax>=0.4.25"]
 tensorflow = ["tensorflow>=2.15"]
 plot = ["matplotlib>=3.6"]
 cloud = ["google-cloud-bigquery>=3", "google-cloud-aiplatform>=1"]

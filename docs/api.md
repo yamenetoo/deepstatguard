@@ -15,3 +15,13 @@
 `Auditor.run()` returns `AuditResult`. `result.data` and `result.to_dict()` expose the structured results, including the conditions that disabled inference. `result.report(path=None, format="html")` returns a string and optionally writes to a path (parent directory must exist). Supported formats: html, json, markdown. `Auditor.report` is a convenience after `run`.
 
 `TorchAdapter(model, task="classification", classes=[...], output="logits", batch_size=256, device=None)` supports single float32 tensor inputs and single tensor output. The model must already be on the selected device; the adapter does not move it. Binary one-logit output uses sigmoid; multiclass uses softmax. For already normalized outputs choose `output="probabilities"`. Regression allows one scalar per example. The adapter restores training flags and does not update model parameters. Custom dtypes, tuples, dictionaries, multi-input or multi-output models require externally supplied predictions.
+
+## Advanced diagnostics (0.5)
+
+- `ChangeMonitor(limit, database=..., stream_id=..., direction="up", alpha=.05)`: persistent single-endpoint, single-direction weighted-start sequential test. Use `update(batch_id, events, assumptions_confirmed=True)` only for justified fresh bounded observations. Context manager closes the journal.
+- `e_bh(evalues, alpha=.05)`: Boolean rejection mask in input order for a fixed family of valid e-values.
+- `cluster_mean_interval(cluster_losses, independent_clusters=True)`: equal-cluster-weight bounded-loss interval.
+- `mmd_permutation_test(reference, current, exchangeable=True, permutations=499, seed=0)`: one-look multivariate two-sample test.
+- `empirical_ntk`, `empirical_fisher`, `hessian_spectrum`, `torch_scalar_jacobian`, `jax_scalar_jacobian`: dense local geometry diagnostics.
+
+See [assumptions, proofs and validation](validation-v5.md) before applying inferential functions.

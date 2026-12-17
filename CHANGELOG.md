@@ -1,3 +1,9 @@
+# 0.5.0
+
+- Add persistent weighted-start change surveillance, e-BH, cluster mean risk intervals and MMD permutation inference.
+- Add empirical NTK/Fisher/Hessian diagnostics and JAX/PyTorch scalar-output Jacobians.
+- Add matched Monte Carlo simulation, validation documentation and regression tests.
+
 # 0.4.0
 
 - Added persistent anytime confidence sequences and e-process monitoring, joint error allocation, subgroup evidence and multivariate drift diagnostics.

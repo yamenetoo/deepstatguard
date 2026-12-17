@@ -1,0 +1,39 @@
+{
+  "replications_per_scenario": 2000,
+  "pre": 800,
+  "post": 600,
+  "seed": 51,
+  "limit": 0.1,
+  "changed_risk": 0.2,
+  "alpha": 0.05,
+  "results": {
+    "null": {
+      "all_history": {
+        "any_alarm": 0.033,
+        "pre_alarm": 0.033,
+        "post_detection_given_no_pre_alarm": 0.0,
+        "median_delay_among_post_detections": null
+      },
+      "weighted_start": {
+        "any_alarm": 0.0225,
+        "pre_alarm": 0.0225,
+        "post_detection_given_no_pre_alarm": 0.0,
+        "median_delay_among_post_detections": null
+      }
+    },
+    "change": {
+      "all_history": {
+        "any_alarm": 0.944,
+        "pre_alarm": 0.032,
+        "post_detection_given_no_pre_alarm": 0.9421487603305785,
+        "median_delay_among_post_detections": 340.0
+      },
+      "weighted_start": {
+        "any_alarm": 0.991,
+        "pre_alarm": 0.027,
+        "post_detection_given_no_pre_alarm": 0.9907502569373073,
+        "median_delay_among_post_detections": 257.0
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
 from .audit import Auditor, AuditResult
 from .adapters import TorchAdapter
 from .statistics import holm, wilson, accuracy_precision_n
-__version__='0.4.0'
+__version__='0.5.0'
 __all__=['Auditor','AuditResult','TorchAdapter','holm','wilson','accuracy_precision_n']
 from .adapters import KerasAdapter
 from .advisor import ResearchAdvisor
@@ -24,3 +24,7 @@ from .integrations import bigquery_frame, vertex_predictions, prometheus_text, w
 __all__ += ['AnytimeMonitor','mixture_cs','multivariate_shift','slo_summary','bigquery_frame','vertex_predictions','prometheus_text','write_prometheus']
 from .subgroups import subgroup_risk
 __all__ += ['subgroup_risk']
+from .change import ChangeMonitor
+from .advanced import e_bh, cluster_mean_interval, mmd_permutation_test
+from .curvature import empirical_ntk, empirical_fisher, hessian_spectrum, torch_scalar_jacobian, jax_scalar_jacobian
+__all__ += ['ChangeMonitor','e_bh','cluster_mean_interval','mmd_permutation_test','empirical_ntk','empirical_fisher','hessian_spectrum','torch_scalar_jacobian','jax_scalar_jacobian']

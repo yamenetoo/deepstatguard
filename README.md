@@ -1,12 +1,14 @@
 <div align="center">
 
+<img src="assets/logo.png" alt="DeepStatGuard — neural network, statistics and monitoring shield" width="230">
+
 # DeepStatGuard
 
 ### From data to defensible scientific evidence
 
 **Statistical auditing, mathematical diagnostics, and anytime risk monitoring for machine learning researchers.**
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![Stage](https://img.shields.io/badge/stage-alpha-orange) ![Version](https://img.shields.io/badge/version-0.4.0-0d9488) ![PyTorch](https://img.shields.io/badge/PyTorch-adapter-EE4C2C?logo=pytorch&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![Stage](https://img.shields.io/badge/stage-alpha-orange) ![Version](https://img.shields.io/badge/version-0.5.0-0d9488) ![PyTorch](https://img.shields.io/badge/PyTorch-adapter-EE4C2C?logo=pytorch&logoColor=white)
 
 [Quickstart](#start-here) · [Colab](docs/colab.md) · [Mathematics](docs/anytime.md) · [Research positioning](docs/positioning.md) · [Contributing](CONTRIBUTING.md) · [العربية](#العربية)
 
@@ -44,16 +46,32 @@ flowchart TD
 
 ## Start here
 
-Clone the intended GitHub repository after it is created, or extract the source archive. Install from its root:
+Clone the public GitHub repository, or extract the source archive. Install from its root:
 
 ```bash
 python -m pip install .
 python examples/iris_audit.py
 ```
 
-Or install the supplied wheel. Use `.[test,torch]` for tests and PyTorch; `.[tensorflow]` for optional TensorFlow. See [Colab instructions](docs/colab.md), [mathematical methods](docs/methods-v2.md), [competitor comparison](docs/positioning.md), and [latest validation](docs/validation-v4.md).
+Or install the supplied wheel. Use `.[test,torch]` for tests and PyTorch; `.[tensorflow]` for optional TensorFlow. See [Colab instructions](docs/colab.md), [mathematical methods](docs/methods-v2.md), [competitor comparison](docs/positioning.md), and [latest validation](docs/validation-v5.md).
 
-## New in 0.4 · Anytime statistical evidence and integrations
+## New in 0.5 · Weighted-start monitoring and mathematical diagnostics
+
+- **ChangeMonitor:** persistent weighted-start e-process for one bounded endpoint and direction, with a lifetime false-alarm guarantee under the conditional-mean null.
+- **Additional inference:** e-BH for fixed families of valid e-values, independent-cluster bounded-risk intervals, exchangeability-gated MMD permutation test.
+- **Neural geometry:** empirical NTK, observed score outer-product spectrum, symmetric Hessian spectrum, scalar Jacobians for JAX and PyTorch.
+- **Evidence:** [methodology and validation](docs/validation-v5.md), [simulation code](examples/simulate_change.py), [Monte Carlo results](docs/evidence/change_simulation.json).
+
+```python
+from deepstatguard import ChangeMonitor
+with ChangeMonitor(.1, database="change.sqlite", stream_id="model-v1") as monitor:
+    report = monitor.update("batch-1", [0, 0, 1, 0], assumptions_confirmed=True)
+    print(report["ever_alarm"])
+```
+
+Only confirm assumptions when justified. Allocate alpha across separate monitors; do not reset or replay streams. The new statistical tools are established methods, not a novel theorem.
+
+## Previous release: 0.4 · Anytime statistical evidence and integrations
 
 - Persistent `AnytimeMonitor`: bounded-risk normal-mixture confidence sequences and two directional mixture e-processes, with joint family error control and explicit assumptions. Targets running average conditional risk, **not instantaneous safety**.
 - `multivariate_shift`: sliced Wasserstein, biased RBF MMD², covariance and correlation shift; `subgroup_risk`: simultaneous fixed subgroup error intervals; `slo_summary`: latency tail/exceedance and service reliability.
@@ -177,7 +195,7 @@ The proposed distinctive contribution is the **assumption-aware evidence workflo
 
 ## Status and scope
 
-Alpha v0.4.0. No automatic guarantee of sample adequacy, architecture optimality, absence of leakage or scientific correctness. Group/time-aware final inference, TensorFlow real-runtime validation, live Colab/GPU validation, image segmentation/detection, LLM evaluation, distributed training and distributed production infrastructure are not implemented/validated in this release. MIT license is proposed pending author approval. No Google affiliation is claimed.
+Alpha v0.5.0. No automatic guarantee of sample adequacy, architecture optimality, absence of leakage or scientific correctness. General time-series final inference, live Colab/GPU validation, image segmentation/detection, LLM evaluation, distributed training and distributed production infrastructure are not implemented/validated in this release. MIT license. No Google affiliation is claimed.
 
 
 ## Cite and contribute
