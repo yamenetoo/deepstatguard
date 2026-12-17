@@ -1,0 +1,1735 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>DeepStatGuard monitor</title><style>body{font:15px/1.5 system-ui;color:#17283b;background:#f4f7fa;margin:2rem auto;max-width:1100px;padding:0 1rem}table{border-collapse:collapse;width:100%;background:white}th,td{text-align:left;padding:10px;border-bottom:1px solid #dce5eb}th{background:#dcebed}pre{overflow:auto;background:white;padding:1rem}details{padding:.75rem;background:white;margin:.5rem 0}.scroll{overflow:auto}</style><h1>DeepStatGuard · Production monitoring</h1><p>Model: demo-v1 · 12 committed looks</p><p>Operational alerts are descriptive. Lifetime risk bounds are conditional on declared sampling assumptions; not a model certificate.</p><div class="scroll"><table><thead><tr><th>Look</th><th>Batch</th><th>Timestamp UTC</th><th>Rows</th><th>Accuracy / MAE</th><th>P95 latency (ms)</th><th>Alerts</th><th>Risk decisions</th></tr></thead><tbody><tr><td>1</td><td>window-01</td><td>2026-12-01T00:00:00+00:00</td><td>1000</td><td>0.95</td><td>100.11392218658686</td><td>0</td><td>error: within_limit, service_failure: within_limit</td></tr><tr><td>2</td><td>window-02</td><td>2026-12-02T00:00:00+00:00</td><td>1000</td><td>0.968</td><td>96.29431926779142</td><td>0</td><td>error: within_limit, service_failure: within_limit</td></tr><tr><td>3</td><td>window-03</td><td>2026-12-03T00:00:00+00:00</td><td>1000</td><td>0.951</td><td>100.23208185483202</td><td>0</td><td>error: within_limit, service_failure: within_limit</td></tr><tr><td>4</td><td>window-04</td><td>2026-12-04T00:00:00+00:00</td><td>1000</td><td>—</td><td>97.04297745771082</td><td>0</td><td>error: not_assessed, service_failure: within_limit</td></tr><tr><td>5</td><td>window-05</td><td>2026-12-05T00:00:00+00:00</td><td>1000</td><td>0.94</td><td>103.81590415107826</td><td>0</td><td>error: within_limit, service_failure: within_limit</td></tr><tr><td>6</td><td>window-06</td><td>2026-12-06T00:00:00+00:00</td><td>1000</td><td>0.945</td><td>96.68657388726746</td><td>0</td><td>error: within_limit, service_failure: within_limit</td></tr><tr><td>7</td><td>window-07</td><td>2026-12-07T00:00:00+00:00</td><td>1000</td><td>0.727</td><td>268.77288194037897</td><td>6</td><td>error: above_limit, service_failure: above_limit</td></tr><tr><td>8</td><td>window-08</td><td>2026-12-08T00:00:00+00:00</td><td>1000</td><td>0.721</td><td>262.63538110867137</td><td>6</td><td>error: above_limit, service_failure: above_limit</td></tr><tr><td>9</td><td>window-09</td><td>2026-12-09T00:00:00+00:00</td><td>1000</td><td>0.69</td><td>267.6468098724451</td><td>6</td><td>error: above_limit, service_failure: above_limit</td></tr><tr><td>10</td><td>window-10</td><td>2026-12-10T00:00:00+00:00</td><td>1000</td><td>0.727</td><td>268.70689706178155</td><td>6</td><td>error: above_limit, service_failure: above_limit</td></tr><tr><td>11</td><td>window-11</td><td>2026-12-11T00:00:00+00:00</td><td>1000</td><td>0.7</td><td>275.16201384554716</td><td>6</td><td>error: above_limit, service_failure: above_limit</td></tr><tr><td>12</td><td>window-12</td><td>2026-12-12T00:00:00+00:00</td><td>1000</td><td>0.713</td><td>275.83377766860826</td><td>6</td><td>error: above_limit, service_failure: above_limit</td></tr></tbody></table></div><h2>Window details</h2><details><summary>Look 1 · window-01</summary><pre>{
+  &quot;alerts&quot;: [],
+  &quot;alpha_allocated&quot;: 0.025,
+  &quot;alpha_allocated_to_date&quot;: 0.025,
+  &quot;alpha_lifetime&quot;: 0.05,
+  &quot;batch_id&quot;: &quot;window-01&quot;,
+  &quot;drift&quot;: {
+    &quot;region&quot;: {
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.007368189319406376,
+      &quot;kind&quot;: &quot;categorical&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;total_variation&quot;: 0.008666666666666628,
+      &quot;unseen_rate&quot;: 0.0
+    },
+    &quot;signal&quot;: {
+      &quot;current_mean&quot;: -0.060915645089107996,
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.0515,
+      &quot;kind&quot;: &quot;numeric&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_mean&quot;: 0.00018923066685509583,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;wasserstein&quot;: 0.07192478311005052
+    }
+  },
+  &quot;inference_enabled&quot;: true,
+  &quot;labeled&quot;: true,
+  &quot;look&quot;: 1,
+  &quot;model_id&quot;: &quot;demo-v1&quot;,
+  &quot;n&quot;: 1000,
+  &quot;operations&quot;: {
+    &quot;latency_mean_ms&quot;: 67.14665416358226,
+    &quot;latency_p50_ms&quot;: 65.06922104914085,
+    &quot;latency_p95_ms&quot;: 100.11392218658686,
+    &quot;latency_p99_ms&quot;: 116.88859410675725,
+    &quot;prediction_distribution&quot;: {
+      &quot;0&quot;: 0.503,
+      &quot;1&quot;: 0.497
+    },
+    &quot;service_error_rate&quot;: 0.005
+  },
+  &quot;performance&quot;: {
+    &quot;accuracy&quot;: 0.95,
+    &quot;balanced_accuracy&quot;: 0.95007500750075,
+    &quot;class_counts&quot;: [
+      {
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;n&quot;: 495
+      },
+      {
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;n&quot;: 505
+      }
+    ],
+    &quot;cohen_kappa&quot;: 0.9000059996400216,
+    &quot;confusion_matrix&quot;: [
+      [
+        474,
+        21
+      ],
+      [
+        29,
+        476
+      ]
+    ],
+    &quot;error_rate&quot;: 0.05,
+    &quot;labels&quot;: [
+      &quot;0&quot;,
+      &quot;1&quot;
+    ],
+    &quot;macro_f1&quot;: 0.9499997999992,
+    &quot;macro_precision&quot;: 0.9500462016632598,
+    &quot;macro_recall&quot;: 0.95007500750075,
+    &quot;mcc&quot;: 0.9001212087030852,
+    &quot;per_class&quot;: [
+      {
+        &quot;f1&quot;: 0.9498997995991983,
+        &quot;false_negative_rate&quot;: 0.04242424242424243,
+        &quot;false_positive_rate&quot;: 0.05742574257425743,
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;npv&quot;: 0.9577464788732394,
+        &quot;precision&quot;: 0.9423459244532804,
+        &quot;sensitivity&quot;: 0.9575757575757575,
+        &quot;specificity&quot;: 0.9425742574257425,
+        &quot;support&quot;: 495,
+        &quot;youden_j&quot;: 0.9001500150015
+      },
+      {
+        &quot;f1&quot;: 0.9500998003992016,
+        &quot;false_negative_rate&quot;: 0.05742574257425743,
+        &quot;false_positive_rate&quot;: 0.04242424242424243,
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;npv&quot;: 0.9423459244532804,
+        &quot;precision&quot;: 0.9577464788732394,
+        &quot;sensitivity&quot;: 0.9425742574257425,
+        &quot;specificity&quot;: 0.9575757575757575,
+        &quot;support&quot;: 505,
+        &quot;youden_j&quot;: 0.9001500150015
+      }
+    ],
+    &quot;weighted_f1&quot;: 0.9500008000032
+  },
+  &quot;risks&quot;: [
+    {
+      &quot;endpoint&quot;: &quot;error&quot;,
+      &quot;events&quot;: 50,
+      &quot;limit&quot;: 0.15,
+      &quot;lower&quot;: 0.034347134853417234,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.05,
+      &quot;status&quot;: &quot;within_limit&quot;,
+      &quot;upper&quot;: 0.06984284704276904
+    },
+    {
+      &quot;endpoint&quot;: &quot;service_failure&quot;,
+      &quot;events&quot;: 5,
+      &quot;limit&quot;: 0.03,
+      &quot;lower&quot;: 0.0011397988366542355,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.005,
+      &quot;status&quot;: &quot;within_limit&quot;,
+      &quot;upper&quot;: 0.013757538093427888
+    }
+  ],
+  &quot;timestamp&quot;: &quot;2026-12-01T00:00:00+00:00&quot;
+}</pre></details><details><summary>Look 2 · window-02</summary><pre>{
+  &quot;alerts&quot;: [],
+  &quot;alpha_allocated&quot;: 0.008333333333333333,
+  &quot;alpha_allocated_to_date&quot;: 0.03333333333333333,
+  &quot;alpha_lifetime&quot;: 0.05,
+  &quot;batch_id&quot;: &quot;window-02&quot;,
+  &quot;drift&quot;: {
+    &quot;region&quot;: {
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.012466267440569093,
+      &quot;kind&quot;: &quot;categorical&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;total_variation&quot;: 0.014666666666666633,
+      &quot;unseen_rate&quot;: 0.0
+    },
+    &quot;signal&quot;: {
+      &quot;current_mean&quot;: -0.020859677430410086,
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.033666666666666664,
+      &quot;kind&quot;: &quot;numeric&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_mean&quot;: 0.00018923066685509583,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;wasserstein&quot;: 0.04507646556856792
+    }
+  },
+  &quot;inference_enabled&quot;: true,
+  &quot;labeled&quot;: true,
+  &quot;look&quot;: 2,
+  &quot;model_id&quot;: &quot;demo-v1&quot;,
+  &quot;n&quot;: 1000,
+  &quot;operations&quot;: {
+    &quot;latency_mean_ms&quot;: 66.5819580366474,
+    &quot;latency_p50_ms&quot;: 64.13414812933794,
+    &quot;latency_p95_ms&quot;: 96.29431926779142,
+    &quot;latency_p99_ms&quot;: 118.32450067729184,
+    &quot;prediction_distribution&quot;: {
+      &quot;0&quot;: 0.488,
+      &quot;1&quot;: 0.512
+    },
+    &quot;service_error_rate&quot;: 0.006
+  },
+  &quot;performance&quot;: {
+    &quot;accuracy&quot;: 0.968,
+    &quot;balanced_accuracy&quot;: 0.9681747544818085,
+    &quot;class_counts&quot;: [
+      {
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;n&quot;: 482
+      },
+      {
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;n&quot;: 518
+      }
+    ],
+    &quot;cohen_kappa&quot;: 0.9359446561829421,
+    &quot;confusion_matrix&quot;: [
+      [
+        469,
+        13
+      ],
+      [
+        19,
+        499
+      ]
+    ],
+    &quot;error_rate&quot;: 0.032,
+    &quot;labels&quot;: [
+      &quot;0&quot;,
+      &quot;1&quot;
+    ],
+    &quot;macro_f1&quot;: 0.967971174056651,
+    &quot;macro_precision&quot;: 0.9678374743852459,
+    &quot;macro_recall&quot;: 0.9681747544818085,
+    &quot;mcc&quot;: 0.9360121680997567,
+    &quot;per_class&quot;: [
+      {
+        &quot;f1&quot;: 0.9670103092783505,
+        &quot;false_negative_rate&quot;: 0.026970954356846474,
+        &quot;false_positive_rate&quot;: 0.03667953667953668,
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;npv&quot;: 0.974609375,
+        &quot;precision&quot;: 0.9610655737704918,
+        &quot;sensitivity&quot;: 0.9730290456431535,
+        &quot;specificity&quot;: 0.9633204633204633,
+        &quot;support&quot;: 482,
+        &quot;youden_j&quot;: 0.9363495089636169
+      },
+      {
+        &quot;f1&quot;: 0.9689320388349515,
+        &quot;false_negative_rate&quot;: 0.03667953667953668,
+        &quot;false_positive_rate&quot;: 0.026970954356846474,
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;npv&quot;: 0.9610655737704918,
+        &quot;precision&quot;: 0.974609375,
+        &quot;sensitivity&quot;: 0.9633204633204633,
+        &quot;specificity&quot;: 0.9730290456431535,
+        &quot;support&quot;: 518,
+        &quot;youden_j&quot;: 0.9363495089636169
+      }
+    ],
+    &quot;weighted_f1&quot;: 0.9680057651886698
+  },
+  &quot;risks&quot;: [
+    {
+      &quot;endpoint&quot;: &quot;error&quot;,
+      &quot;events&quot;: 32,
+      &quot;limit&quot;: 0.15,
+      &quot;lower&quot;: 0.018285498065743543,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.032,
+      &quot;status&quot;: &quot;within_limit&quot;,
+      &quot;upper&quot;: 0.05135538769686467
+    },
+    {
+      &quot;endpoint&quot;: &quot;service_failure&quot;,
+      &quot;events&quot;: 6,
+      &quot;limit&quot;: 0.03,
+      &quot;lower&quot;: 0.0012844730225761894,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.006,
+      &quot;status&quot;: &quot;within_limit&quot;,
+      &quot;upper&quot;: 0.016891931693744436
+    }
+  ],
+  &quot;timestamp&quot;: &quot;2026-12-02T00:00:00+00:00&quot;
+}</pre></details><details><summary>Look 3 · window-03</summary><pre>{
+  &quot;alerts&quot;: [],
+  &quot;alpha_allocated&quot;: 0.004166666666666667,
+  &quot;alpha_allocated_to_date&quot;: 0.037500000000000006,
+  &quot;alpha_lifetime&quot;: 0.05,
+  &quot;batch_id&quot;: &quot;window-03&quot;,
+  &quot;drift&quot;: {
+    &quot;region&quot;: {
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.02520546040827698,
+      &quot;kind&quot;: &quot;categorical&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;total_variation&quot;: 0.029666666666666647,
+      &quot;unseen_rate&quot;: 0.0
+    },
+    &quot;signal&quot;: {
+      &quot;current_mean&quot;: 0.009424971363767458,
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.021833333333333333,
+      &quot;kind&quot;: &quot;numeric&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_mean&quot;: 0.00018923066685509583,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;wasserstein&quot;: 0.030398536475648448
+    }
+  },
+  &quot;inference_enabled&quot;: true,
+  &quot;labeled&quot;: true,
+  &quot;look&quot;: 3,
+  &quot;model_id&quot;: &quot;demo-v1&quot;,
+  &quot;n&quot;: 1000,
+  &quot;operations&quot;: {
+    &quot;latency_mean_ms&quot;: 67.91756476039639,
+    &quot;latency_p50_ms&quot;: 64.97256421456692,
+    &quot;latency_p95_ms&quot;: 100.23208185483202,
+    &quot;latency_p99_ms&quot;: 119.28793505765115,
+    &quot;prediction_distribution&quot;: {
+      &quot;0&quot;: 0.491,
+      &quot;1&quot;: 0.509
+    },
+    &quot;service_error_rate&quot;: 0.006
+  },
+  &quot;performance&quot;: {
+    &quot;accuracy&quot;: 0.951,
+    &quot;balanced_accuracy&quot;: 0.951000400160064,
+    &quot;class_counts&quot;: [
+      {
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;n&quot;: 490
+      },
+      {
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;n&quot;: 510
+      }
+    ],
+    &quot;cohen_kappa&quot;: 0.9019647072946261,
+    &quot;confusion_matrix&quot;: [
+      [
+        466,
+        24
+      ],
+      [
+        25,
+        485
+      ]
+    ],
+    &quot;error_rate&quot;: 0.049,
+    &quot;labels&quot;: [
+      &quot;0&quot;,
+      &quot;1&quot;
+    ],
+    &quot;macro_f1&quot;: 0.950982304611965,
+    &quot;macro_precision&quot;: 0.9509661130206186,
+    &quot;macro_recall&quot;: 0.951000400160064,
+    &quot;mcc&quot;: 0.9019665125289912,
+    &quot;per_class&quot;: [
+      {
+        &quot;f1&quot;: 0.9500509683995922,
+        &quot;false_negative_rate&quot;: 0.04897959183673469,
+        &quot;false_positive_rate&quot;: 0.049019607843137254,
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;npv&quot;: 0.9528487229862476,
+        &quot;precision&quot;: 0.9490835030549898,
+        &quot;sensitivity&quot;: 0.9510204081632653,
+        &quot;specificity&quot;: 0.9509803921568627,
+        &quot;support&quot;: 490,
+        &quot;youden_j&quot;: 0.9020008003201281
+      },
+      {
+        &quot;f1&quot;: 0.9519136408243376,
+        &quot;false_negative_rate&quot;: 0.049019607843137254,
+        &quot;false_positive_rate&quot;: 0.04897959183673469,
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;npv&quot;: 0.9490835030549898,
+        &quot;precision&quot;: 0.9528487229862476,
+        &quot;sensitivity&quot;: 0.9509803921568627,
+        &quot;specificity&quot;: 0.9510204081632653,
+        &quot;support&quot;: 510,
+        &quot;youden_j&quot;: 0.9020008003201281
+      }
+    ],
+    &quot;weighted_f1&quot;: 0.9510009313362123
+  },
+  &quot;risks&quot;: [
+    {
+      &quot;endpoint&quot;: &quot;error&quot;,
+      &quot;events&quot;: 49,
+      &quot;limit&quot;: 0.15,
+      &quot;lower&quot;: 0.030512896136614967,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.049,
+      &quot;status&quot;: &quot;within_limit&quot;,
+      &quot;upper&quot;: 0.07365395454809474
+    },
+    {
+      &quot;endpoint&quot;: &quot;service_failure&quot;,
+      &quot;events&quot;: 6,
+      &quot;limit&quot;: 0.03,
+      &quot;lower&quot;: 0.0011182317682204923,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.006,
+      &quot;status&quot;: &quot;within_limit&quot;,
+      &quot;upper&quot;: 0.01789471603312165
+    }
+  ],
+  &quot;timestamp&quot;: &quot;2026-12-03T00:00:00+00:00&quot;
+}</pre></details><details><summary>Look 4 · window-04</summary><pre>{
+  &quot;alerts&quot;: [],
+  &quot;alpha_allocated&quot;: 0.0025,
+  &quot;alpha_allocated_to_date&quot;: 0.04,
+  &quot;alpha_lifetime&quot;: 0.05,
+  &quot;batch_id&quot;: &quot;window-04&quot;,
+  &quot;drift&quot;: {
+    &quot;region&quot;: {
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.03624529628020927,
+      &quot;kind&quot;: &quot;categorical&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;total_variation&quot;: 0.04266666666666666,
+      &quot;unseen_rate&quot;: 0.0
+    },
+    &quot;signal&quot;: {
+      &quot;current_mean&quot;: 0.027714374050476828,
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.03883333333333333,
+      &quot;kind&quot;: &quot;numeric&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_mean&quot;: 0.00018923066685509583,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;wasserstein&quot;: 0.04161843369750037
+    }
+  },
+  &quot;inference_enabled&quot;: true,
+  &quot;labeled&quot;: false,
+  &quot;look&quot;: 4,
+  &quot;model_id&quot;: &quot;demo-v1&quot;,
+  &quot;n&quot;: 1000,
+  &quot;operations&quot;: {
+    &quot;latency_mean_ms&quot;: 67.4752323602712,
+    &quot;latency_p50_ms&quot;: 65.20232577494635,
+    &quot;latency_p95_ms&quot;: 97.04297745771082,
+    &quot;latency_p99_ms&quot;: 109.06401132034829,
+    &quot;prediction_distribution&quot;: {
+      &quot;0&quot;: 0.489,
+      &quot;1&quot;: 0.511
+    },
+    &quot;service_error_rate&quot;: 0.003
+  },
+  &quot;performance&quot;: {},
+  &quot;risks&quot;: [
+    {
+      &quot;endpoint&quot;: &quot;error&quot;,
+      &quot;events&quot;: null,
+      &quot;limit&quot;: 0.15,
+      &quot;lower&quot;: null,
+      &quot;n&quot;: 0,
+      &quot;risk&quot;: null,
+      &quot;status&quot;: &quot;not_assessed&quot;,
+      &quot;upper&quot;: null
+    },
+    {
+      &quot;endpoint&quot;: &quot;service_failure&quot;,
+      &quot;events&quot;: 3,
+      &quot;limit&quot;: 0.03,
+      &quot;lower&quot;: 0.00016189482085470083,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.003,
+      &quot;status&quot;: &quot;within_limit&quot;,
+      &quot;upper&quot;: 0.013582264627020934
+    }
+  ],
+  &quot;timestamp&quot;: &quot;2026-12-04T00:00:00+00:00&quot;
+}</pre></details><details><summary>Look 5 · window-05</summary><pre>{
+  &quot;alerts&quot;: [],
+  &quot;alpha_allocated&quot;: 0.0016666666666666668,
+  &quot;alpha_allocated_to_date&quot;: 0.041666666666666664,
+  &quot;alpha_lifetime&quot;: 0.05,
+  &quot;batch_id&quot;: &quot;window-05&quot;,
+  &quot;drift&quot;: {
+    &quot;region&quot;: {
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.0022677721756117495,
+      &quot;kind&quot;: &quot;categorical&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;total_variation&quot;: 0.0026666666666666228,
+      &quot;unseen_rate&quot;: 0.0
+    },
+    &quot;signal&quot;: {
+      &quot;current_mean&quot;: -0.0020492768487043057,
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.017166666666666667,
+      &quot;kind&quot;: &quot;numeric&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_mean&quot;: 0.00018923066685509583,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;wasserstein&quot;: 0.028676628616025594
+    }
+  },
+  &quot;inference_enabled&quot;: true,
+  &quot;labeled&quot;: true,
+  &quot;look&quot;: 5,
+  &quot;model_id&quot;: &quot;demo-v1&quot;,
+  &quot;n&quot;: 1000,
+  &quot;operations&quot;: {
+    &quot;latency_mean_ms&quot;: 68.15743465721177,
+    &quot;latency_p50_ms&quot;: 65.26087960058183,
+    &quot;latency_p95_ms&quot;: 103.81590415107826,
+    &quot;latency_p99_ms&quot;: 124.86974951609548,
+    &quot;prediction_distribution&quot;: {
+      &quot;0&quot;: 0.494,
+      &quot;1&quot;: 0.506
+    },
+    &quot;service_error_rate&quot;: 0.002
+  },
+  &quot;performance&quot;: {
+    &quot;accuracy&quot;: 0.94,
+    &quot;balanced_accuracy&quot;: 0.9403546996907992,
+    &quot;class_counts&quot;: [
+      {
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;n&quot;: 482
+      },
+      {
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;n&quot;: 518
+      }
+    ],
+    &quot;cohen_kappa&quot;: 0.8799481375954412,
+    &quot;confusion_matrix&quot;: [
+      [
+        458,
+        24
+      ],
+      [
+        36,
+        482
+      ]
+    ],
+    &quot;error_rate&quot;: 0.06,
+    &quot;labels&quot;: [
+      &quot;0&quot;,
+      &quot;1&quot;
+    ],
+    &quot;macro_f1&quot;: 0.9399654200819672,
+    &quot;macro_precision&quot;: 0.9398473380166744,
+    &quot;macro_recall&quot;: 0.9403546996907992,
+    &quot;mcc&quot;: 0.8802018914820171,
+    &quot;per_class&quot;: [
+      {
+        &quot;f1&quot;: 0.9385245901639344,
+        &quot;false_negative_rate&quot;: 0.04979253112033195,
+        &quot;false_positive_rate&quot;: 0.0694980694980695,
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;npv&quot;: 0.9525691699604744,
+        &quot;precision&quot;: 0.9271255060728745,
+        &quot;sensitivity&quot;: 0.950207468879668,
+        &quot;specificity&quot;: 0.9305019305019305,
+        &quot;support&quot;: 482,
+        &quot;youden_j&quot;: 0.8807093993815984
+      },
+      {
+        &quot;f1&quot;: 0.94140625,
+        &quot;false_negative_rate&quot;: 0.0694980694980695,
+        &quot;false_positive_rate&quot;: 0.04979253112033195,
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;npv&quot;: 0.9271255060728745,
+        &quot;precision&quot;: 0.9525691699604744,
+        &quot;sensitivity&quot;: 0.9305019305019305,
+        &quot;specificity&quot;: 0.950207468879668,
+        &quot;support&quot;: 518,
+        &quot;youden_j&quot;: 0.8807093993815984
+      }
+    ],
+    &quot;weighted_f1&quot;: 0.9400172899590163
+  },
+  &quot;risks&quot;: [
+    {
+      &quot;endpoint&quot;: &quot;error&quot;,
+      &quot;events&quot;: 60,
+      &quot;limit&quot;: 0.15,
+      &quot;lower&quot;: 0.03785882584241113,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.06,
+      &quot;status&quot;: &quot;within_limit&quot;,
+      &quot;upper&quot;: 0.08913923837021526
+    },
+    {
+      &quot;endpoint&quot;: &quot;service_failure&quot;,
+      &quot;events&quot;: 2,
+      &quot;limit&quot;: 0.03,
+      &quot;lower&quot;: 2.9163182938101044e-05,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.002,
+      &quot;status&quot;: &quot;within_limit&quot;,
+      &quot;upper&quot;: 0.012203400750084229
+    }
+  ],
+  &quot;timestamp&quot;: &quot;2026-12-05T00:00:00+00:00&quot;
+}</pre></details><details><summary>Look 6 · window-06</summary><pre>{
+  &quot;alerts&quot;: [],
+  &quot;alpha_allocated&quot;: 0.0011904761904761906,
+  &quot;alpha_allocated_to_date&quot;: 0.042857142857142864,
+  &quot;alpha_lifetime&quot;: 0.05,
+  &quot;batch_id&quot;: &quot;window-06&quot;,
+  &quot;drift&quot;: {
+    &quot;region&quot;: {
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.018411929822913415,
+      &quot;kind&quot;: &quot;categorical&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;total_variation&quot;: 0.02166666666666664,
+      &quot;unseen_rate&quot;: 0.0
+    },
+    &quot;signal&quot;: {
+      &quot;current_mean&quot;: -0.00046657106723336383,
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.024666666666666667,
+      &quot;kind&quot;: &quot;numeric&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_mean&quot;: 0.00018923066685509583,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;wasserstein&quot;: 0.030945770833555458
+    }
+  },
+  &quot;inference_enabled&quot;: true,
+  &quot;labeled&quot;: true,
+  &quot;look&quot;: 6,
+  &quot;model_id&quot;: &quot;demo-v1&quot;,
+  &quot;n&quot;: 1000,
+  &quot;operations&quot;: {
+    &quot;latency_mean_ms&quot;: 67.05228604858252,
+    &quot;latency_p50_ms&quot;: 64.95541258774867,
+    &quot;latency_p95_ms&quot;: 96.68657388726746,
+    &quot;latency_p99_ms&quot;: 112.29168257765224,
+    &quot;prediction_distribution&quot;: {
+      &quot;0&quot;: 0.511,
+      &quot;1&quot;: 0.489
+    },
+    &quot;service_error_rate&quot;: 0.007
+  },
+  &quot;performance&quot;: {
+    &quot;accuracy&quot;: 0.945,
+    &quot;balanced_accuracy&quot;: 0.9449404761904762,
+    &quot;class_counts&quot;: [
+      {
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;n&quot;: 504
+      },
+      {
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;n&quot;: 496
+      }
+    ],
+    &quot;cohen_kappa&quot;: 0.8899806365920402,
+    &quot;confusion_matrix&quot;: [
+      [
+        480,
+        24
+      ],
+      [
+        31,
+        465
+      ]
+    ],
+    &quot;error_rate&quot;: 0.055,
+    &quot;labels&quot;: [
+      &quot;0&quot;,
+      &quot;1&quot;
+    ],
+    &quot;macro_f1&quot;: 0.9449876222149984,
+    &quot;macro_precision&quot;: 0.9451274416817739,
+    &quot;macro_recall&quot;: 0.9449404761904762,
+    &quot;mcc&quot;: 0.8900678982354929,
+    &quot;per_class&quot;: [
+      {
+        &quot;f1&quot;: 0.9458128078817734,
+        &quot;false_negative_rate&quot;: 0.047619047619047616,
+        &quot;false_positive_rate&quot;: 0.0625,
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;npv&quot;: 0.950920245398773,
+        &quot;precision&quot;: 0.9393346379647749,
+        &quot;sensitivity&quot;: 0.9523809523809523,
+        &quot;specificity&quot;: 0.9375,
+        &quot;support&quot;: 504,
+        &quot;youden_j&quot;: 0.8898809523809523
+      },
+      {
+        &quot;f1&quot;: 0.9441624365482234,
+        &quot;false_negative_rate&quot;: 0.0625,
+        &quot;false_positive_rate&quot;: 0.047619047619047616,
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;npv&quot;: 0.9393346379647749,
+        &quot;precision&quot;: 0.950920245398773,
+        &quot;sensitivity&quot;: 0.9375,
+        &quot;specificity&quot;: 0.9523809523809523,
+        &quot;support&quot;: 496,
+        &quot;youden_j&quot;: 0.8898809523809523
+      }
+    ],
+    &quot;weighted_f1&quot;: 0.9449942237003327
+  },
+  &quot;risks&quot;: [
+    {
+      &quot;endpoint&quot;: &quot;error&quot;,
+      &quot;events&quot;: 55,
+      &quot;limit&quot;: 0.15,
+      &quot;lower&quot;: 0.03341165085020616,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.055,
+      &quot;status&quot;: &quot;within_limit&quot;,
+      &quot;upper&quot;: 0.08404472750824177
+    },
+    {
+      &quot;endpoint&quot;: &quot;service_failure&quot;,
+      &quot;events&quot;: 7,
+      &quot;limit&quot;: 0.03,
+      &quot;lower&quot;: 0.0012376864285093545,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.007,
+      &quot;status&quot;: &quot;within_limit&quot;,
+      &quot;upper&quot;: 0.021255321336517544
+    }
+  ],
+  &quot;timestamp&quot;: &quot;2026-12-06T00:00:00+00:00&quot;
+}</pre></details><details><summary>Look 7 · window-07</summary><pre>{
+  &quot;alerts&quot;: [
+    {
+      &quot;code&quot;: &quot;feature_drift&quot;,
+      &quot;subject&quot;: &quot;signal&quot;,
+      &quot;threshold&quot;: 0.2,
+      &quot;value&quot;: 0.5006666666666667
+    },
+    {
+      &quot;code&quot;: &quot;feature_drift&quot;,
+      &quot;subject&quot;: &quot;region&quot;,
+      &quot;threshold&quot;: 0.2,
+      &quot;value&quot;: 0.44711605505585217
+    },
+    {
+      &quot;code&quot;: &quot;operational_limit&quot;,
+      &quot;subject&quot;: &quot;accuracy&quot;,
+      &quot;threshold&quot;: 0.85,
+      &quot;value&quot;: 0.727
+    },
+    {
+      &quot;code&quot;: &quot;operational_limit&quot;,
+      &quot;subject&quot;: &quot;latency_p95_ms&quot;,
+      &quot;threshold&quot;: 150,
+      &quot;value&quot;: 268.77288194037897
+    },
+    {
+      &quot;code&quot;: &quot;statistical_risk_exceeded&quot;,
+      &quot;subject&quot;: &quot;error&quot;,
+      &quot;threshold&quot;: 0.15,
+      &quot;value&quot;: 0.273
+    },
+    {
+      &quot;code&quot;: &quot;statistical_risk_exceeded&quot;,
+      &quot;subject&quot;: &quot;service_failure&quot;,
+      &quot;threshold&quot;: 0.03,
+      &quot;value&quot;: 0.103
+    }
+  ],
+  &quot;alpha_allocated&quot;: 0.0008928571428571429,
+  &quot;alpha_allocated_to_date&quot;: 0.043750000000000004,
+  &quot;alpha_lifetime&quot;: 0.05,
+  &quot;batch_id&quot;: &quot;window-07&quot;,
+  &quot;drift&quot;: {
+    &quot;region&quot;: {
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.44711605505585217,
+      &quot;kind&quot;: &quot;categorical&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;total_variation&quot;: 0.346,
+      &quot;unseen_rate&quot;: 0.346
+    },
+    &quot;signal&quot;: {
+      &quot;current_mean&quot;: 1.302775841968226,
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.5006666666666667,
+      &quot;kind&quot;: &quot;numeric&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_mean&quot;: 0.00018923066685509583,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;wasserstein&quot;: 1.3025866113013709
+    }
+  },
+  &quot;inference_enabled&quot;: true,
+  &quot;labeled&quot;: true,
+  &quot;look&quot;: 7,
+  &quot;model_id&quot;: &quot;demo-v1&quot;,
+  &quot;n&quot;: 1000,
+  &quot;operations&quot;: {
+    &quot;latency_mean_ms&quot;: 185.5928474366339,
+    &quot;latency_p50_ms&quot;: 180.44610300225565,
+    &quot;latency_p95_ms&quot;: 268.77288194037897,
+    &quot;latency_p99_ms&quot;: 325.19339747375574,
+    &quot;prediction_distribution&quot;: {
+      &quot;0&quot;: 0.472,
+      &quot;1&quot;: 0.528
+    },
+    &quot;service_error_rate&quot;: 0.103
+  },
+  &quot;performance&quot;: {
+    &quot;accuracy&quot;: 0.727,
+    &quot;balanced_accuracy&quot;: 0.7264936229134902,
+    &quot;class_counts&quot;: [
+      {
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;n&quot;: 489
+      },
+      {
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;n&quot;: 511
+      }
+    ],
+    &quot;cohen_kappa&quot;: 0.4533264982458389,
+    &quot;confusion_matrix&quot;: [
+      [
+        344,
+        145
+      ],
+      [
+        128,
+        383
+      ]
+    ],
+    &quot;error_rate&quot;: 0.273,
+    &quot;labels&quot;: [
+      &quot;0&quot;,
+      &quot;1&quot;
+    ],
+    &quot;macro_f1&quot;: 0.7265841344685267,
+    &quot;macro_precision&quot;: 0.7270961736004109,
+    &quot;macro_recall&quot;: 0.7264936229134902,
+    &quot;mcc&quot;: 0.453589396298229,
+    &quot;per_class&quot;: [
+      {
+        &quot;f1&quot;: 0.7159209157127991,
+        &quot;false_negative_rate&quot;: 0.2965235173824131,
+        &quot;false_positive_rate&quot;: 0.25048923679060664,
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;npv&quot;: 0.7253787878787878,
+        &quot;precision&quot;: 0.7288135593220338,
+        &quot;sensitivity&quot;: 0.7034764826175869,
+        &quot;specificity&quot;: 0.7495107632093934,
+        &quot;support&quot;: 489,
+        &quot;youden_j&quot;: 0.45298724582698036
+      },
+      {
+        &quot;f1&quot;: 0.737247353224254,
+        &quot;false_negative_rate&quot;: 0.25048923679060664,
+        &quot;false_positive_rate&quot;: 0.2965235173824131,
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;npv&quot;: 0.7288135593220338,
+        &quot;precision&quot;: 0.7253787878787878,
+        &quot;sensitivity&quot;: 0.7495107632093934,
+        &quot;specificity&quot;: 0.7034764826175869,
+        &quot;support&quot;: 511,
+        &quot;youden_j&quot;: 0.45298724582698036
+      }
+    ],
+    &quot;weighted_f1&quot;: 0.7268187252811527
+  },
+  &quot;risks&quot;: [
+    {
+      &quot;endpoint&quot;: &quot;error&quot;,
+      &quot;events&quot;: 273,
+      &quot;limit&quot;: 0.15,
+      &quot;lower&quot;: 0.22514614835304705,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.273,
+      &quot;status&quot;: &quot;above_limit&quot;,
+      &quot;upper&quot;: 0.3247754239662405
+    },
+    {
+      &quot;endpoint&quot;: &quot;service_failure&quot;,
+      &quot;events&quot;: 103,
+      &quot;limit&quot;: 0.03,
+      &quot;lower&quot;: 0.07222613991215557,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.103,
+      &quot;status&quot;: &quot;above_limit&quot;,
+      &quot;upper&quot;: 0.140671788432523
+    }
+  ],
+  &quot;timestamp&quot;: &quot;2026-12-07T00:00:00+00:00&quot;
+}</pre></details><details><summary>Look 8 · window-08</summary><pre>{
+  &quot;alerts&quot;: [
+    {
+      &quot;code&quot;: &quot;feature_drift&quot;,
+      &quot;subject&quot;: &quot;signal&quot;,
+      &quot;threshold&quot;: 0.2,
+      &quot;value&quot;: 0.49083333333333334
+    },
+    {
+      &quot;code&quot;: &quot;feature_drift&quot;,
+      &quot;subject&quot;: &quot;region&quot;,
+      &quot;threshold&quot;: 0.2,
+      &quot;value&quot;: 0.4466010565981185
+    },
+    {
+      &quot;code&quot;: &quot;operational_limit&quot;,
+      &quot;subject&quot;: &quot;accuracy&quot;,
+      &quot;threshold&quot;: 0.85,
+      &quot;value&quot;: 0.721
+    },
+    {
+      &quot;code&quot;: &quot;operational_limit&quot;,
+      &quot;subject&quot;: &quot;latency_p95_ms&quot;,
+      &quot;threshold&quot;: 150,
+      &quot;value&quot;: 262.63538110867137
+    },
+    {
+      &quot;code&quot;: &quot;statistical_risk_exceeded&quot;,
+      &quot;subject&quot;: &quot;error&quot;,
+      &quot;threshold&quot;: 0.15,
+      &quot;value&quot;: 0.279
+    },
+    {
+      &quot;code&quot;: &quot;statistical_risk_exceeded&quot;,
+      &quot;subject&quot;: &quot;service_failure&quot;,
+      &quot;threshold&quot;: 0.03,
+      &quot;value&quot;: 0.094
+    }
+  ],
+  &quot;alpha_allocated&quot;: 0.0006944444444444445,
+  &quot;alpha_allocated_to_date&quot;: 0.044444444444444446,
+  &quot;alpha_lifetime&quot;: 0.05,
+  &quot;batch_id&quot;: &quot;window-08&quot;,
+  &quot;drift&quot;: {
+    &quot;region&quot;: {
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.4466010565981185,
+      &quot;kind&quot;: &quot;categorical&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;total_variation&quot;: 0.344,
+      &quot;unseen_rate&quot;: 0.344
+    },
+    &quot;signal&quot;: {
+      &quot;current_mean&quot;: 1.2506589137999502,
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.49083333333333334,
+      &quot;kind&quot;: &quot;numeric&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_mean&quot;: 0.00018923066685509583,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;wasserstein&quot;: 1.2504696831330946
+    }
+  },
+  &quot;inference_enabled&quot;: true,
+  &quot;labeled&quot;: true,
+  &quot;look&quot;: 8,
+  &quot;model_id&quot;: &quot;demo-v1&quot;,
+  &quot;n&quot;: 1000,
+  &quot;operations&quot;: {
+    &quot;latency_mean_ms&quot;: 182.49550490348048,
+    &quot;latency_p50_ms&quot;: 176.0359699299678,
+    &quot;latency_p95_ms&quot;: 262.63538110867137,
+    &quot;latency_p99_ms&quot;: 309.92762755991527,
+    &quot;prediction_distribution&quot;: {
+      &quot;0&quot;: 0.474,
+      &quot;1&quot;: 0.526
+    },
+    &quot;service_error_rate&quot;: 0.094
+  },
+  &quot;performance&quot;: {
+    &quot;accuracy&quot;: 0.721,
+    &quot;balanced_accuracy&quot;: 0.7211639619026284,
+    &quot;class_counts&quot;: [
+      {
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;n&quot;: 503
+      },
+      {
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;n&quot;: 497
+      }
+    ],
+    &quot;cohen_kappa&quot;: 0.4421740416989899,
+    &quot;confusion_matrix&quot;: [
+      [
+        349,
+        154
+      ],
+      [
+        125,
+        372
+      ]
+    ],
+    &quot;error_rate&quot;: 0.279,
+    &quot;labels&quot;: [
+      &quot;0&quot;,
+      &quot;1&quot;
+    ],
+    &quot;macro_f1&quot;: 0.7208523308830371,
+    &quot;macro_precision&quot;: 0.7217556272159921,
+    &quot;macro_recall&quot;: 0.7211639619026284,
+    &quot;mcc&quot;: 0.4429191939362807,
+    &quot;per_class&quot;: [
+      {
+        &quot;f1&quot;: 0.714431934493347,
+        &quot;false_negative_rate&quot;: 0.3061630218687873,
+        &quot;false_positive_rate&quot;: 0.2515090543259557,
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;npv&quot;: 0.7072243346007605,
+        &quot;precision&quot;: 0.7362869198312236,
+        &quot;sensitivity&quot;: 0.6938369781312127,
+        &quot;specificity&quot;: 0.7484909456740443,
+        &quot;support&quot;: 503,
+        &quot;youden_j&quot;: 0.4423279238052569
+      },
+      {
+        &quot;f1&quot;: 0.7272727272727273,
+        &quot;false_negative_rate&quot;: 0.2515090543259557,
+        &quot;false_positive_rate&quot;: 0.3061630218687873,
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;npv&quot;: 0.7362869198312236,
+        &quot;precision&quot;: 0.7072243346007605,
+        &quot;sensitivity&quot;: 0.7484909456740443,
+        &quot;specificity&quot;: 0.6938369781312127,
+        &quot;support&quot;: 497,
+        &quot;youden_j&quot;: 0.4423279238052569
+      }
+    ],
+    &quot;weighted_f1&quot;: 0.720813808504699
+  },
+  &quot;risks&quot;: [
+    {
+      &quot;endpoint&quot;: &quot;error&quot;,
+      &quot;events&quot;: 279,
+      &quot;limit&quot;: 0.15,
+      &quot;lower&quot;: 0.22990022029208151,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.279,
+      &quot;status&quot;: &quot;above_limit&quot;,
+      &quot;upper&quot;: 0.33205559627209186
+    },
+    {
+      &quot;endpoint&quot;: &quot;service_failure&quot;,
+      &quot;events&quot;: 94,
+      &quot;limit&quot;: 0.03,
+      &quot;lower&quot;: 0.06415759379784272,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.094,
+      &quot;status&quot;: &quot;above_limit&quot;,
+      &quot;upper&quot;: 0.13115619236463202
+    }
+  ],
+  &quot;timestamp&quot;: &quot;2026-12-08T00:00:00+00:00&quot;
+}</pre></details><details><summary>Look 9 · window-09</summary><pre>{
+  &quot;alerts&quot;: [
+    {
+      &quot;code&quot;: &quot;feature_drift&quot;,
+      &quot;subject&quot;: &quot;signal&quot;,
+      &quot;threshold&quot;: 0.2,
+      &quot;value&quot;: 0.5056666666666667
+    },
+    {
+      &quot;code&quot;: &quot;feature_drift&quot;,
+      &quot;subject&quot;: &quot;region&quot;,
+      &quot;threshold&quot;: 0.2,
+      &quot;value&quot;: 0.4295007183288491
+    },
+    {
+      &quot;code&quot;: &quot;operational_limit&quot;,
+      &quot;subject&quot;: &quot;accuracy&quot;,
+      &quot;threshold&quot;: 0.85,
+      &quot;value&quot;: 0.69
+    },
+    {
+      &quot;code&quot;: &quot;operational_limit&quot;,
+      &quot;subject&quot;: &quot;latency_p95_ms&quot;,
+      &quot;threshold&quot;: 150,
+      &quot;value&quot;: 267.6468098724451
+    },
+    {
+      &quot;code&quot;: &quot;statistical_risk_exceeded&quot;,
+      &quot;subject&quot;: &quot;error&quot;,
+      &quot;threshold&quot;: 0.15,
+      &quot;value&quot;: 0.31
+    },
+    {
+      &quot;code&quot;: &quot;statistical_risk_exceeded&quot;,
+      &quot;subject&quot;: &quot;service_failure&quot;,
+      &quot;threshold&quot;: 0.03,
+      &quot;value&quot;: 0.097
+    }
+  ],
+  &quot;alpha_allocated&quot;: 0.0005555555555555556,
+  &quot;alpha_allocated_to_date&quot;: 0.045,
+  &quot;alpha_lifetime&quot;: 0.05,
+  &quot;batch_id&quot;: &quot;window-09&quot;,
+  &quot;drift&quot;: {
+    &quot;region&quot;: {
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.4295007183288491,
+      &quot;kind&quot;: &quot;categorical&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;total_variation&quot;: 0.32299999999999995,
+      &quot;unseen_rate&quot;: 0.323
+    },
+    &quot;signal&quot;: {
+      &quot;current_mean&quot;: 1.3160297095840066,
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.5056666666666667,
+      &quot;kind&quot;: &quot;numeric&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_mean&quot;: 0.00018923066685509583,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;wasserstein&quot;: 1.3158404789171516
+    }
+  },
+  &quot;inference_enabled&quot;: true,
+  &quot;labeled&quot;: true,
+  &quot;look&quot;: 9,
+  &quot;model_id&quot;: &quot;demo-v1&quot;,
+  &quot;n&quot;: 1000,
+  &quot;operations&quot;: {
+    &quot;latency_mean_ms&quot;: 185.04125415230357,
+    &quot;latency_p50_ms&quot;: 179.68301696969036,
+    &quot;latency_p95_ms&quot;: 267.6468098724451,
+    &quot;latency_p99_ms&quot;: 308.62170973575786,
+    &quot;prediction_distribution&quot;: {
+      &quot;0&quot;: 0.511,
+      &quot;1&quot;: 0.489
+    },
+    &quot;service_error_rate&quot;: 0.097
+  },
+  &quot;performance&quot;: {
+    &quot;accuracy&quot;: 0.69,
+    &quot;balanced_accuracy&quot;: 0.6898454613533245,
+    &quot;class_counts&quot;: [
+      {
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;n&quot;: 517
+      },
+      {
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;n&quot;: 483
+      }
+    ],
+    &quot;cohen_kappa&quot;: 0.37953589284785016,
+    &quot;confusion_matrix&quot;: [
+      [
+        359,
+        158
+      ],
+      [
+        152,
+        331
+      ]
+    ],
+    &quot;error_rate&quot;: 0.31,
+    &quot;labels&quot;: [
+      &quot;0&quot;,
+      &quot;1&quot;
+    ],
+    &quot;macro_f1&quot;: 0.6897567693071367,
+    &quot;macro_precision&quot;: 0.6897178234265384,
+    &quot;macro_recall&quot;: 0.6898454613533245,
+    &quot;mcc&quot;: 0.37956326331909274,
+    &quot;per_class&quot;: [
+      {
+        &quot;f1&quot;: 0.6984435797665369,
+        &quot;false_negative_rate&quot;: 0.3056092843326886,
+        &quot;false_positive_rate&quot;: 0.3146997929606625,
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;npv&quot;: 0.6768916155419223,
+        &quot;precision&quot;: 0.7025440313111546,
+        &quot;sensitivity&quot;: 0.6943907156673114,
+        &quot;specificity&quot;: 0.6853002070393375,
+        &quot;support&quot;: 517,
+        &quot;youden_j&quot;: 0.37969092270664895
+      },
+      {
+        &quot;f1&quot;: 0.6810699588477366,
+        &quot;false_negative_rate&quot;: 0.3146997929606625,
+        &quot;false_positive_rate&quot;: 0.3056092843326886,
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;npv&quot;: 0.7025440313111546,
+        &quot;precision&quot;: 0.6768916155419223,
+        &quot;sensitivity&quot;: 0.6853002070393375,
+        &quot;specificity&quot;: 0.6943907156673114,
+        &quot;support&quot;: 483,
+        &quot;youden_j&quot;: 0.37969092270664895
+      }
+    ],
+    &quot;weighted_f1&quot;: 0.6900521208627562
+  },
+  &quot;risks&quot;: [
+    {
+      &quot;endpoint&quot;: &quot;error&quot;,
+      &quot;events&quot;: 310,
+      &quot;limit&quot;: 0.15,
+      &quot;lower&quot;: 0.25826465444150687,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.31,
+      &quot;status&quot;: &quot;above_limit&quot;,
+      &quot;upper&quot;: 0.36524066944761824
+    },
+    {
+      &quot;endpoint&quot;: &quot;service_failure&quot;,
+      &quot;events&quot;: 97,
+      &quot;limit&quot;: 0.03,
+      &quot;lower&quot;: 0.06623821339544846,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.097,
+      &quot;status&quot;: &quot;above_limit&quot;,
+      &quot;upper&quot;: 0.13524428199759372
+    }
+  ],
+  &quot;timestamp&quot;: &quot;2026-12-09T00:00:00+00:00&quot;
+}</pre></details><details><summary>Look 10 · window-10</summary><pre>{
+  &quot;alerts&quot;: [
+    {
+      &quot;code&quot;: &quot;feature_drift&quot;,
+      &quot;subject&quot;: &quot;signal&quot;,
+      &quot;threshold&quot;: 0.2,
+      &quot;value&quot;: 0.461
+    },
+    {
+      &quot;code&quot;: &quot;feature_drift&quot;,
+      &quot;subject&quot;: &quot;region&quot;,
+      &quot;threshold&quot;: 0.2,
+      &quot;value&quot;: 0.4252203035359749
+    },
+    {
+      &quot;code&quot;: &quot;operational_limit&quot;,
+      &quot;subject&quot;: &quot;accuracy&quot;,
+      &quot;threshold&quot;: 0.85,
+      &quot;value&quot;: 0.727
+    },
+    {
+      &quot;code&quot;: &quot;operational_limit&quot;,
+      &quot;subject&quot;: &quot;latency_p95_ms&quot;,
+      &quot;threshold&quot;: 150,
+      &quot;value&quot;: 268.70689706178155
+    },
+    {
+      &quot;code&quot;: &quot;statistical_risk_exceeded&quot;,
+      &quot;subject&quot;: &quot;error&quot;,
+      &quot;threshold&quot;: 0.15,
+      &quot;value&quot;: 0.273
+    },
+    {
+      &quot;code&quot;: &quot;statistical_risk_exceeded&quot;,
+      &quot;subject&quot;: &quot;service_failure&quot;,
+      &quot;threshold&quot;: 0.03,
+      &quot;value&quot;: 0.076
+    }
+  ],
+  &quot;alpha_allocated&quot;: 0.00045454545454545455,
+  &quot;alpha_allocated_to_date&quot;: 0.045454545454545456,
+  &quot;alpha_lifetime&quot;: 0.05,
+  &quot;batch_id&quot;: &quot;window-10&quot;,
+  &quot;drift&quot;: {
+    &quot;region&quot;: {
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.4252203035359749,
+      &quot;kind&quot;: &quot;categorical&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;total_variation&quot;: 0.31699999999999995,
+      &quot;unseen_rate&quot;: 0.317
+    },
+    &quot;signal&quot;: {
+      &quot;current_mean&quot;: 1.2762986206996143,
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.461,
+      &quot;kind&quot;: &quot;numeric&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_mean&quot;: 0.00018923066685509583,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;wasserstein&quot;: 1.276109390032759
+    }
+  },
+  &quot;inference_enabled&quot;: true,
+  &quot;labeled&quot;: true,
+  &quot;look&quot;: 10,
+  &quot;model_id&quot;: &quot;demo-v1&quot;,
+  &quot;n&quot;: 1000,
+  &quot;operations&quot;: {
+    &quot;latency_mean_ms&quot;: 185.10895516566683,
+    &quot;latency_p50_ms&quot;: 180.59221790887113,
+    &quot;latency_p95_ms&quot;: 268.70689706178155,
+    &quot;latency_p99_ms&quot;: 319.97430575818703,
+    &quot;prediction_distribution&quot;: {
+      &quot;0&quot;: 0.481,
+      &quot;1&quot;: 0.519
+    },
+    &quot;service_error_rate&quot;: 0.076
+  },
+  &quot;performance&quot;: {
+    &quot;accuracy&quot;: 0.727,
+    &quot;balanced_accuracy&quot;: 0.7268046598710214,
+    &quot;class_counts&quot;: [
+      {
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;n&quot;: 494
+      },
+      {
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;n&quot;: 506
+      }
+    ],
+    &quot;cohen_kappa&quot;: 0.45375091041514937,
+    &quot;confusion_matrix&quot;: [
+      [
+        351,
+        143
+      ],
+      [
+        130,
+        376
+      ]
+    ],
+    &quot;error_rate&quot;: 0.273,
+    &quot;labels&quot;: [
+      &quot;0&quot;,
+      &quot;1&quot;
+    ],
+    &quot;macro_f1&quot;: 0.7268292682926829,
+    &quot;macro_precision&quot;: 0.7270999323022445,
+    &quot;macro_recall&quot;: 0.7268046598710214,
+    &quot;mcc&quot;: 0.45390449613345996,
+    &quot;per_class&quot;: [
+      {
+        &quot;f1&quot;: 0.72,
+        &quot;false_negative_rate&quot;: 0.2894736842105263,
+        &quot;false_positive_rate&quot;: 0.25691699604743085,
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;npv&quot;: 0.7244701348747592,
+        &quot;precision&quot;: 0.7297297297297297,
+        &quot;sensitivity&quot;: 0.7105263157894737,
+        &quot;specificity&quot;: 0.7430830039525692,
+        &quot;support&quot;: 494,
+        &quot;youden_j&quot;: 0.45360931974204277
+      },
+      {
+        &quot;f1&quot;: 0.7336585365853658,
+        &quot;false_negative_rate&quot;: 0.25691699604743085,
+        &quot;false_positive_rate&quot;: 0.2894736842105263,
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;npv&quot;: 0.7297297297297297,
+        &quot;precision&quot;: 0.7244701348747592,
+        &quot;sensitivity&quot;: 0.7430830039525692,
+        &quot;specificity&quot;: 0.7105263157894737,
+        &quot;support&quot;: 506,
+        &quot;youden_j&quot;: 0.45360931974204277
+      }
+    ],
+    &quot;weighted_f1&quot;: 0.7269112195121952
+  },
+  &quot;risks&quot;: [
+    {
+      &quot;endpoint&quot;: &quot;error&quot;,
+      &quot;events&quot;: 273,
+      &quot;limit&quot;: 0.15,
+      &quot;lower&quot;: 0.22288532778107156,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.273,
+      &quot;status&quot;: &quot;above_limit&quot;,
+      &quot;upper&quot;: 0.3274182026792765
+    },
+    {
+      &quot;endpoint&quot;: &quot;service_failure&quot;,
+      &quot;events&quot;: 76,
+      &quot;limit&quot;: 0.03,
+      &quot;lower&quot;: 0.04863697595253219,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.076,
+      &quot;status&quot;: &quot;above_limit&quot;,
+      &quot;upper&quot;: 0.11146350600920973
+    }
+  ],
+  &quot;timestamp&quot;: &quot;2026-12-10T00:00:00+00:00&quot;
+}</pre></details><details><summary>Look 11 · window-11</summary><pre>{
+  &quot;alerts&quot;: [
+    {
+      &quot;code&quot;: &quot;feature_drift&quot;,
+      &quot;subject&quot;: &quot;signal&quot;,
+      &quot;threshold&quot;: 0.2,
+      &quot;value&quot;: 0.4731666666666667
+    },
+    {
+      &quot;code&quot;: &quot;feature_drift&quot;,
+      &quot;subject&quot;: &quot;region&quot;,
+      &quot;threshold&quot;: 0.2,
+      &quot;value&quot;: 0.44582416179251655
+    },
+    {
+      &quot;code&quot;: &quot;operational_limit&quot;,
+      &quot;subject&quot;: &quot;accuracy&quot;,
+      &quot;threshold&quot;: 0.85,
+      &quot;value&quot;: 0.7
+    },
+    {
+      &quot;code&quot;: &quot;operational_limit&quot;,
+      &quot;subject&quot;: &quot;latency_p95_ms&quot;,
+      &quot;threshold&quot;: 150,
+      &quot;value&quot;: 275.16201384554716
+    },
+    {
+      &quot;code&quot;: &quot;statistical_risk_exceeded&quot;,
+      &quot;subject&quot;: &quot;error&quot;,
+      &quot;threshold&quot;: 0.15,
+      &quot;value&quot;: 0.3
+    },
+    {
+      &quot;code&quot;: &quot;statistical_risk_exceeded&quot;,
+      &quot;subject&quot;: &quot;service_failure&quot;,
+      &quot;threshold&quot;: 0.03,
+      &quot;value&quot;: 0.09
+    }
+  ],
+  &quot;alpha_allocated&quot;: 0.0003787878787878788,
+  &quot;alpha_allocated_to_date&quot;: 0.04583333333333334,
+  &quot;alpha_lifetime&quot;: 0.05,
+  &quot;batch_id&quot;: &quot;window-11&quot;,
+  &quot;drift&quot;: {
+    &quot;region&quot;: {
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.44582416179251655,
+      &quot;kind&quot;: &quot;categorical&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;total_variation&quot;: 0.344,
+      &quot;unseen_rate&quot;: 0.344
+    },
+    &quot;signal&quot;: {
+      &quot;current_mean&quot;: 1.2749404328901783,
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.4731666666666667,
+      &quot;kind&quot;: &quot;numeric&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_mean&quot;: 0.00018923066685509583,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;wasserstein&quot;: 1.2747512022233234
+    }
+  },
+  &quot;inference_enabled&quot;: true,
+  &quot;labeled&quot;: true,
+  &quot;look&quot;: 11,
+  &quot;model_id&quot;: &quot;demo-v1&quot;,
+  &quot;n&quot;: 1000,
+  &quot;operations&quot;: {
+    &quot;latency_mean_ms&quot;: 187.27171220336547,
+    &quot;latency_p50_ms&quot;: 181.2016961082322,
+    &quot;latency_p95_ms&quot;: 275.16201384554716,
+    &quot;latency_p99_ms&quot;: 315.0187738922298,
+    &quot;prediction_distribution&quot;: {
+      &quot;0&quot;: 0.529,
+      &quot;1&quot;: 0.471
+    },
+    &quot;service_error_rate&quot;: 0.09
+  },
+  &quot;performance&quot;: {
+    &quot;accuracy&quot;: 0.7,
+    &quot;balanced_accuracy&quot;: 0.699380781408232,
+    &quot;class_counts&quot;: [
+      {
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;n&quot;: 513
+      },
+      {
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;n&quot;: 487
+      }
+    ],
+    &quot;cohen_kappa&quot;: 0.3990938335009193,
+    &quot;confusion_matrix&quot;: [
+      [
+        371,
+        142
+      ],
+      [
+        158,
+        329
+      ]
+    ],
+    &quot;error_rate&quot;: 0.3,
+    &quot;labels&quot;: [
+      &quot;0&quot;,
+      &quot;1&quot;
+    ],
+    &quot;macro_f1&quot;: 0.6994698648415805,
+    &quot;macro_precision&quot;: 0.6999185259211989,
+    &quot;macro_recall&quot;: 0.699380781408232,
+    &quot;mcc&quot;: 0.39929894523352055,
+    &quot;per_class&quot;: [
+      {
+        &quot;f1&quot;: 0.7120921305182342,
+        &quot;false_negative_rate&quot;: 0.27680311890838205,
+        &quot;false_positive_rate&quot;: 0.324435318275154,
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;npv&quot;: 0.6985138004246284,
+        &quot;precision&quot;: 0.7013232514177694,
+        &quot;sensitivity&quot;: 0.723196881091618,
+        &quot;specificity&quot;: 0.675564681724846,
+        &quot;support&quot;: 513,
+        &quot;youden_j&quot;: 0.398761562816464
+      },
+      {
+        &quot;f1&quot;: 0.6868475991649269,
+        &quot;false_negative_rate&quot;: 0.324435318275154,
+        &quot;false_positive_rate&quot;: 0.27680311890838205,
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;npv&quot;: 0.7013232514177694,
+        &quot;precision&quot;: 0.6985138004246284,
+        &quot;sensitivity&quot;: 0.675564681724846,
+        &quot;specificity&quot;: 0.723196881091618,
+        &quot;support&quot;: 487,
+        &quot;youden_j&quot;: 0.398761562816464
+      }
+    ],
+    &quot;weighted_f1&quot;: 0.6997980437491735
+  },
+  &quot;risks&quot;: [
+    {
+      &quot;endpoint&quot;: &quot;error&quot;,
+      &quot;events&quot;: 300,
+      &quot;limit&quot;: 0.15,
+      &quot;lower&quot;: 0.24753584406513726,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.3,
+      &quot;status&quot;: &quot;above_limit&quot;,
+      &quot;upper&quot;: 0.3563456616707212
+    },
+    {
+      &quot;endpoint&quot;: &quot;service_failure&quot;,
+      &quot;events&quot;: 90,
+      &quot;limit&quot;: 0.03,
+      &quot;lower&quot;: 0.05973191658064852,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.09,
+      &quot;status&quot;: &quot;above_limit&quot;,
+      &quot;upper&quot;: 0.12827770203842304
+    }
+  ],
+  &quot;timestamp&quot;: &quot;2026-12-11T00:00:00+00:00&quot;
+}</pre></details><details><summary>Look 12 · window-12</summary><pre>{
+  &quot;alerts&quot;: [
+    {
+      &quot;code&quot;: &quot;feature_drift&quot;,
+      &quot;subject&quot;: &quot;signal&quot;,
+      &quot;threshold&quot;: 0.2,
+      &quot;value&quot;: 0.4821666666666667
+    },
+    {
+      &quot;code&quot;: &quot;feature_drift&quot;,
+      &quot;subject&quot;: &quot;region&quot;,
+      &quot;threshold&quot;: 0.2,
+      &quot;value&quot;: 0.44118398588887536
+    },
+    {
+      &quot;code&quot;: &quot;operational_limit&quot;,
+      &quot;subject&quot;: &quot;accuracy&quot;,
+      &quot;threshold&quot;: 0.85,
+      &quot;value&quot;: 0.713
+    },
+    {
+      &quot;code&quot;: &quot;operational_limit&quot;,
+      &quot;subject&quot;: &quot;latency_p95_ms&quot;,
+      &quot;threshold&quot;: 150,
+      &quot;value&quot;: 275.83377766860826
+    },
+    {
+      &quot;code&quot;: &quot;statistical_risk_exceeded&quot;,
+      &quot;subject&quot;: &quot;error&quot;,
+      &quot;threshold&quot;: 0.15,
+      &quot;value&quot;: 0.287
+    },
+    {
+      &quot;code&quot;: &quot;statistical_risk_exceeded&quot;,
+      &quot;subject&quot;: &quot;service_failure&quot;,
+      &quot;threshold&quot;: 0.03,
+      &quot;value&quot;: 0.102
+    }
+  ],
+  &quot;alpha_allocated&quot;: 0.0003205128205128205,
+  &quot;alpha_allocated_to_date&quot;: 0.04615384615384616,
+  &quot;alpha_lifetime&quot;: 0.05,
+  &quot;batch_id&quot;: &quot;window-12&quot;,
+  &quot;drift&quot;: {
+    &quot;region&quot;: {
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.44118398588887536,
+      &quot;kind&quot;: &quot;categorical&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;total_variation&quot;: 0.33899999999999997,
+      &quot;unseen_rate&quot;: 0.339
+    },
+    &quot;signal&quot;: {
+      &quot;current_mean&quot;: 1.2856915376171218,
+      &quot;current_missing&quot;: 0.0,
+      &quot;current_valid&quot;: 1000,
+      &quot;distance&quot;: 0.4821666666666667,
+      &quot;kind&quot;: &quot;numeric&quot;,
+      &quot;missing_increase&quot;: 0.0,
+      &quot;reference_mean&quot;: 0.00018923066685509583,
+      &quot;reference_missing&quot;: 0.0,
+      &quot;reference_valid&quot;: 1200,
+      &quot;wasserstein&quot;: 1.2855023069502665
+    }
+  },
+  &quot;inference_enabled&quot;: true,
+  &quot;labeled&quot;: true,
+  &quot;look&quot;: 12,
+  &quot;model_id&quot;: &quot;demo-v1&quot;,
+  &quot;n&quot;: 1000,
+  &quot;operations&quot;: {
+    &quot;latency_mean_ms&quot;: 187.6440907723371,
+    &quot;latency_p50_ms&quot;: 181.9878559893063,
+    &quot;latency_p95_ms&quot;: 275.83377766860826,
+    &quot;latency_p99_ms&quot;: 328.3822526593093,
+    &quot;prediction_distribution&quot;: {
+      &quot;0&quot;: 0.509,
+      &quot;1&quot;: 0.491
+    },
+    &quot;service_error_rate&quot;: 0.102
+  },
+  &quot;performance&quot;: {
+    &quot;accuracy&quot;: 0.713,
+    &quot;balanced_accuracy&quot;: 0.7129416282642089,
+    &quot;class_counts&quot;: [
+      {
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;n&quot;: 504
+      },
+      {
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;n&quot;: 496
+      }
+    ],
+    &quot;cohen_kappa&quot;: 0.42591733209582183,
+    &quot;confusion_matrix&quot;: [
+      [
+        363,
+        141
+      ],
+      [
+        146,
+        350
+      ]
+    ],
+    &quot;error_rate&quot;: 0.287,
+    &quot;labels&quot;: [
+      &quot;0&quot;,
+      &quot;1&quot;
+    ],
+    &quot;macro_f1&quot;: 0.7129514888016075,
+    &quot;macro_precision&quot;: 0.7129970110315742,
+    &quot;macro_recall&quot;: 0.7129416282642089,
+    &quot;mcc&quot;: 0.42593863569520474,
+    &quot;per_class&quot;: [
+      {
+        &quot;f1&quot;: 0.7166831194471865,
+        &quot;false_negative_rate&quot;: 0.27976190476190477,
+        &quot;false_positive_rate&quot;: 0.29435483870967744,
+        &quot;label&quot;: &quot;0&quot;,
+        &quot;npv&quot;: 0.7128309572301426,
+        &quot;precision&quot;: 0.7131630648330058,
+        &quot;sensitivity&quot;: 0.7202380952380952,
+        &quot;specificity&quot;: 0.7056451612903226,
+        &quot;support&quot;: 504,
+        &quot;youden_j&quot;: 0.42588325652841785
+      },
+      {
+        &quot;f1&quot;: 0.7092198581560284,
+        &quot;false_negative_rate&quot;: 0.29435483870967744,
+        &quot;false_positive_rate&quot;: 0.27976190476190477,
+        &quot;label&quot;: &quot;1&quot;,
+        &quot;npv&quot;: 0.7131630648330058,
+        &quot;precision&quot;: 0.7128309572301426,
+        &quot;sensitivity&quot;: 0.7056451612903226,
+        &quot;specificity&quot;: 0.7202380952380952,
+        &quot;support&quot;: 496,
+        &quot;youden_j&quot;: 0.42588325652841785
+      }
+    ],
+    &quot;weighted_f1&quot;: 0.712981341846772
+  },
+  &quot;risks&quot;: [
+    {
+      &quot;endpoint&quot;: &quot;error&quot;,
+      &quot;events&quot;: 287,
+      &quot;limit&quot;: 0.15,
+      &quot;lower&quot;: 0.23480464721514346,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.287,
+      &quot;status&quot;: &quot;above_limit&quot;,
+      &quot;upper&quot;: 0.3434187824611263
+    },
+    {
+      &quot;endpoint&quot;: &quot;service_failure&quot;,
+      &quot;events&quot;: 102,
+      &quot;limit&quot;: 0.03,
+      &quot;lower&quot;: 0.06937174557167461,
+      &quot;n&quot;: 1000,
+      &quot;risk&quot;: 0.102,
+      &quot;status&quot;: &quot;above_limit&quot;,
+      &quot;upper&quot;: 0.14256289439963737
+    }
+  ],
+  &quot;timestamp&quot;: &quot;2026-12-12T00:00:00+00:00&quot;
+}</pre></details></html>

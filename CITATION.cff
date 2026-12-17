@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use DeepStatGuard, please cite this software version."
+title: "DeepStatGuard: Statistical auditing and anytime risk monitoring for machine learning"
+type: software
+version: 0.4.0
+authors:
+  - family-names: Al-Mohamad
+    given-names: Mohamad Yamen
+repository-code: "https://github.com/yamenetoo/deepstatguard"
+license: MIT

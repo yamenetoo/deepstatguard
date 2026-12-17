@@ -1,0 +1,15 @@
+{
+  "replications": 20000,
+  "endpoints": 10,
+  "n_per_endpoint": 200,
+  "true_risk": 0.101,
+  "risk_limit": 0.1,
+  "alpha": 0.05,
+  "seed": 20261217,
+  "family_false_within_limit": {
+    "plug_in": 0.9997,
+    "pointwise_CP": 0.13735,
+    "simultaneous_CP": 0.01185
+  },
+  "simultaneous_interval_coverage": 0.9689
+}

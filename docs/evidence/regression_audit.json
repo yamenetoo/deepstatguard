@@ -1,0 +1,140 @@
+{
+  "version": "0.2.0",
+  "task": "regression",
+  "settings": {
+    "design": "iid",
+    "test_untouched": true,
+    "alpha": 0.05,
+    "n_resamples": 1000,
+    "random_state": 42
+  },
+  "inference_enabled": true,
+  "inference_blockers": [],
+  "data": {
+    "n_test": 400,
+    "n_train": 800,
+    "exact_feature_overlap_rows": 0,
+    "train_missing": 0,
+    "train_infinite": 0,
+    "train_duplicates": 0,
+    "test_missing": 0,
+    "test_infinite": 0,
+    "test_duplicates": 0
+  },
+  "findings": [
+    {
+      "code": "exact_overlap",
+      "status": "clear",
+      "message": "0 test rows match training feature rows; repeated feature patterns may be legitimate. Exact-row screening is not proof of leakage."
+    },
+    {
+      "code": "train_quality",
+      "status": "clear",
+      "message": "0 missing cells, 0 infinite numeric cells, 0 duplicate rows."
+    },
+    {
+      "code": "test_quality",
+      "status": "clear",
+      "message": "0 missing cells, 0 infinite numeric cells, 0 duplicate rows."
+    },
+    {
+      "code": "id_overlap",
+      "status": "not_checked",
+      "message": "No identifiers supplied."
+    },
+    {
+      "code": "group_overlap",
+      "status": "not_checked",
+      "message": "No identifiers supplied."
+    },
+    {
+      "code": "time_order",
+      "status": "not_checked",
+      "message": "No timestamps supplied."
+    },
+    {
+      "code": "pipeline_provenance",
+      "status": "not_checked",
+      "message": "Preprocessing fit, target leakage, near-duplicates and test-set reuse cannot be established from arrays alone."
+    },
+    {
+      "code": "generalization_gap",
+      "status": "descriptive",
+      "message": "Positive gap indicates worse test performance; sampling, distribution shift and model fitting can all contribute.",
+      "value": 0.0229030501321221
+    }
+  ],
+  "metrics": {
+    "mae": 0.2308543836738844,
+    "rmse": 0.29321451398795034,
+    "mean_error": 0.002970751227043096,
+    "r2": 0.9486972460825703,
+    "mae_ci": [
+      0.2143065375507394,
+      0.24817382731043475
+    ],
+    "rmse_ci": [
+      0.26946424856301604,
+      0.31676948859528054
+    ],
+    "mse": 0.08597475121318993,
+    "median_absolute_error": 0.20009212349430705,
+    "error_sd": 0.2935666522249818,
+    "max_absolute_error": 0.9982858733470611,
+    "absolute_error_p90": 0.45418969502090684,
+    "smape": 45.081231182890676,
+    "mape_nonzero": 274.91363207680337,
+    "mape_n": 400,
+    "pearson_r": 0.9741375904610915,
+    "spearman_rho": 0.948032175201095,
+    "explained_variance": 0.9487025123428653,
+    "mean_underprediction": 0.11394181622342064,
+    "mean_overprediction": 0.11691256745046374
+  },
+  "comparisons": [
+    {
+      "method": "Exact sign test (equal win/loss probabilities among non-ties)",
+      "p_value": 1.059281397996581e-55,
+      "wins": 349,
+      "losses": 51,
+      "ties": 0,
+      "mean_loss_improvement": 0.6725161099416112,
+      "baseline": "linear",
+      "mean_loss_improvement_ci": [
+        0.5908962300344556,
+        0.7596561679488352
+      ],
+      "p_holm": 1.059281397996581e-55,
+      "reject_equal_win_loss": true
+    }
+  ],
+  "limitations": [
+    "No diagnostic certifies model validity or detects all leakage.",
+    "Intervals are pointwise, conditional on fitted models and independent test units; not simultaneous or training-variance intervals.",
+    "Holm correction covers supplied pre-specified paired tests only. Regression sign tests assess win/loss probability, not equal mean loss.",
+    "A non-significant result is not proof of equivalence or adequacy.",
+    "No automatic training sample-size, architecture or hyperparameter guarantee."
+  ],
+  "recommendations": [
+    {
+      "priority": "review",
+      "topic": "Generalization",
+      "action": "Training performance is better than test performance. Assess distribution shift, sample variability and validation learning curves before concluding overfitting."
+    },
+    {
+      "priority": "review",
+      "topic": "Comparisons",
+      "action": "Interpret paired effect estimates and uncertainty alongside adjusted p-values where available. Non-rejection does not establish equivalence."
+    },
+    {
+      "priority": "review",
+      "topic": "Training stability",
+      "action": "Repeat training using pre-specified seeds and report all outcomes, not only the best run."
+    },
+    {
+      "priority": "review",
+      "topic": "Reproducibility",
+      "action": "Record data provenance, preprocessing fit scope, software versions, split identifiers and tuning protocol. These cannot be certified from predictions alone."
+    }
+  ]
+}

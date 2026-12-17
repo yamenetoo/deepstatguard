@@ -1,0 +1,281 @@
+{
+  "version": "0.2.0",
+  "task": "classification",
+  "settings": {
+    "design": "iid",
+    "test_untouched": true,
+    "alpha": 0.05,
+    "n_resamples": 1000,
+    "random_state": 42
+  },
+  "inference_enabled": true,
+  "inference_blockers": [],
+  "data": {
+    "n_test": 600,
+    "n_train": 1500,
+    "exact_feature_overlap_rows": 0,
+    "train_missing": 0,
+    "train_infinite": 0,
+    "train_duplicates": 0,
+    "test_missing": 0,
+    "test_infinite": 0,
+    "test_duplicates": 0,
+    "test_class_counts": {
+      "0": 298,
+      "1": 302
+    },
+    "approx_test_n_for_accuracy_precision": 385,
+    "target_half_width": 0.05
+  },
+  "findings": [
+    {
+      "code": "exact_overlap",
+      "status": "clear",
+      "message": "0 test rows match training feature rows; repeated feature patterns may be legitimate. Exact-row screening is not proof of leakage."
+    },
+    {
+      "code": "train_quality",
+      "status": "clear",
+      "message": "0 missing cells, 0 infinite numeric cells, 0 duplicate rows."
+    },
+    {
+      "code": "test_quality",
+      "status": "clear",
+      "message": "0 missing cells, 0 infinite numeric cells, 0 duplicate rows."
+    },
+    {
+      "code": "id_overlap",
+      "status": "not_checked",
+      "message": "No identifiers supplied."
+    },
+    {
+      "code": "group_overlap",
+      "status": "not_checked",
+      "message": "No identifiers supplied."
+    },
+    {
+      "code": "time_order",
+      "status": "not_checked",
+      "message": "No timestamps supplied."
+    },
+    {
+      "code": "pipeline_provenance",
+      "status": "not_checked",
+      "message": "Preprocessing fit, target leakage, near-duplicates and test-set reuse cannot be established from arrays alone."
+    },
+    {
+      "code": "class_balance",
+      "status": "clear",
+      "message": "Observed class count ratio (minority/majority): 0.987. Threshold 0.2 is a heuristic; a single observed class cannot assess discrimination."
+    },
+    {
+      "code": "generalization_gap",
+      "status": "descriptive",
+      "message": "Positive gap indicates worse test performance; sampling, distribution shift and model fitting can all contribute.",
+      "value": 0.03433333333333333
+    }
+  ],
+  "metrics": {
+    "accuracy": 0.7783333333333333,
+    "balanced_accuracy": 0.7783345926485621,
+    "macro_f1": 0.7783277915281215,
+    "class_counts": [
+      {
+        "label": "0",
+        "n": 298
+      },
+      {
+        "label": "1",
+        "n": 302
+      }
+    ],
+    "confusion_matrix": [
+      [
+        232,
+        66
+      ],
+      [
+        67,
+        235
+      ]
+    ],
+    "labels": [
+      "0",
+      "1"
+    ],
+    "accuracy_ci": [
+      0.7433855127100799,
+      0.8097398070589601
+    ],
+    "mcc": 0.5566599072969631,
+    "cohen_kappa": 0.5566568145958799,
+    "weighted_f1": 0.7783351806017373,
+    "macro_precision": 0.7783253147257192,
+    "macro_recall": 0.7783345926485621,
+    "error_rate": 0.22166666666666668,
+    "per_class": [
+      {
+        "label": "0",
+        "support": 298,
+        "sensitivity": 0.7785234899328859,
+        "specificity": 0.7781456953642384,
+        "precision": 0.7759197324414716,
+        "npv": 0.7807308970099668,
+        "false_positive_rate": 0.22185430463576158,
+        "false_negative_rate": 0.2214765100671141,
+        "f1": 0.7772194304857621,
+        "youden_j": 0.5566691852971242
+      },
+      {
+        "label": "1",
+        "support": 302,
+        "sensitivity": 0.7781456953642384,
+        "specificity": 0.7785234899328859,
+        "precision": 0.7807308970099668,
+        "npv": 0.7759197324414716,
+        "false_positive_rate": 0.2214765100671141,
+        "false_negative_rate": 0.22185430463576158,
+        "f1": 0.7794361525704809,
+        "youden_j": 0.5566691852971242
+      }
+    ],
+    "calibration": {
+      "top_label_ece": 0.04892917327384577,
+      "multiclass_brier": 0.2969268005638556,
+      "log_loss": 0.4480059345343427,
+      "bins": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 68,
+          "accuracy": 0.5441176470588235,
+          "confidence": 0.5485115570801293
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 85,
+          "accuracy": 0.5764705882352941,
+          "confidence": 0.6469084474762409
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 75,
+          "accuracy": 0.5866666666666667,
+          "confidence": 0.7527586597106458
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 137,
+          "accuracy": 0.8759124087591241,
+          "confidence": 0.8530091960253279
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 235,
+          "accuracy": 0.9234042553191489,
+          "confidence": 0.9552206826576581
+        }
+      ],
+      "roc_auc": 0.8712942797457666
+    },
+    "probability_metrics": {
+      "macro_ovr_auc": 0.8712942797457666,
+      "macro_average_precision": 0.875509509211883,
+      "max_calibration_error": 0.16609199304397915,
+      "mean_predictive_entropy": 0.40085564812052854,
+      "per_class": [
+        {
+          "label": "0",
+          "roc_auc": 0.8712942797457665,
+          "average_precision": 0.8716740216473031,
+          "brier": 0.1484634002819278
+        },
+        {
+          "label": "1",
+          "roc_auc": 0.8712942797457666,
+          "average_precision": 0.8793449967764629,
+          "brier": 0.1484634002819278
+        }
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "method": "Exact McNemar (equal marginal error probabilities)",
+      "p_value": 0.00011857946685526096,
+      "wins": 89,
+      "losses": 44,
+      "ties": 467,
+      "mean_loss_improvement": 0.075,
+      "baseline": "logistic regression",
+      "mean_loss_improvement_ci": [
+        0.036625000000000005,
+        0.115
+      ],
+      "p_holm": 0.00011857946685526096,
+      "reject_equal_win_loss": true
+    },
+    {
+      "method": "Exact McNemar (equal marginal error probabilities)",
+      "p_value": 2.1587605094416882e-23,
+      "wins": 235,
+      "losses": 66,
+      "ties": 299,
+      "mean_loss_improvement": 0.2816666666666667,
+      "baseline": "majority",
+      "mean_loss_improvement_ci": [
+        0.23166666666666666,
+        0.3333749999999999
+      ],
+      "p_holm": 4.3175210188833765e-23,
+      "reject_equal_win_loss": true
+    }
+  ],
+  "limitations": [
+    "No diagnostic certifies model validity or detects all leakage.",
+    "Intervals are pointwise, conditional on fitted models and independent test units; not simultaneous or training-variance intervals.",
+    "Holm correction covers supplied pre-specified paired tests only. Regression sign tests assess win/loss probability, not equal mean loss.",
+    "A non-significant result is not proof of equivalence or adequacy.",
+    "No automatic training sample-size, architecture or hyperparameter guarantee."
+  ],
+  "seed_stability": {
+    "metric": "accuracy",
+    "n_runs": 3,
+    "values": [
+      0.7783333333333333,
+      0.765,
+      0.7783333333333333
+    ],
+    "mean": 0.773888888888889,
+    "sd": 0.007698003589194996,
+    "minimum": 0.765,
+    "maximum": 0.7783333333333333,
+    "note": "Descriptive across supplied runs on the same test set; not an independent test-set confidence interval."
+  },
+  "recommendations": [
+    {
+      "priority": "review",
+      "topic": "Calibration",
+      "action": "Inspect the reliability diagram and bin counts; evaluate calibration on independent data before using probability-based decisions."
+    },
+    {
+      "priority": "review",
+      "topic": "Generalization",
+      "action": "Training performance is better than test performance. Assess distribution shift, sample variability and validation learning curves before concluding overfitting."
+    },
+    {
+      "priority": "review",
+      "topic": "Comparisons",
+      "action": "Interpret paired effect estimates and uncertainty alongside adjusted p-values where available. Non-rejection does not establish equivalence."
+    },
+    {
+      "priority": "review",
+      "topic": "Reproducibility",
+      "action": "Record data provenance, preprocessing fit scope, software versions, split identifiers and tuning protocol. These cannot be certified from predictions alone."
+    }
+  ]
+}

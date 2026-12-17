@@ -1,0 +1,9 @@
+{
+  "replications": 2000,
+  "calibration_n": 99,
+  "nominal_coverage": 0.9,
+  "empirical_coverage": 0.9035,
+  "mean_interval_width": 4.34933972393987,
+  "seed": 42,
+  "distribution": "Student t, df=4"
+}

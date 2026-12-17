@@ -1,0 +1,13 @@
+{
+  "replications": 20000,
+  "looks": 30,
+  "endpoints": 3,
+  "n": 300,
+  "risk_limit": 0.1,
+  "true_risk": 0.101,
+  "alpha": 0.05,
+  "seed": 2026,
+  "repeated_fixed_family_error": 0.3284,
+  "lifetime_spending_error": 0.01445,
+  "interpretation": "Fraction with at least one false within-limit decision; all true risks exceed the limit. Independent simulated looks; not a production benchmark."
+}

@@ -1,0 +1,115 @@
+{
+  "data": {
+    "n": 150,
+    "features": 4,
+    "numeric_features": 4,
+    "missing_by_feature": {
+      "sepal_length": 0,
+      "sepal_width": 0,
+      "petal_length": 0,
+      "petal_width": 0
+    },
+    "duplicate_rows": 1,
+    "target_counts": {
+      "0": 50,
+      "1": 50,
+      "2": 50
+    },
+    "design": "iid",
+    "feature_sample_ratio": 0.02666666666666667,
+    "notes": [
+      "Rows supplied here must be development data, not a final test set.",
+      "Sample/feature ratio is descriptive, not a deep-learning adequacy criterion.",
+      "Confirm feature availability at prediction time and group/time structure."
+    ]
+  },
+  "recommendations": {
+    "candidates": [
+      "dummy",
+      "linear",
+      "forest",
+      "mlp"
+    ],
+    "loss": "cross-entropy (classification probabilities)",
+    "optimizer": "Adam is a candidate for MLP; compare alternatives on development data",
+    "architecture": "Begin with one small hidden layer, compare widths/depths on development folds only. No optimal architecture guarantee."
+  },
+  "design": {
+    "design": "iid",
+    "split": "stratified random for classification; independent final test",
+    "approx_test_n_accuracy": 385,
+    "notes": [
+      "Use development data to choose model and preprocessing. Freeze candidate family and thresholds before independent test.",
+      "Test size is approximate precision planning, not training sample size."
+    ]
+  },
+  "development_cv": {
+    "models": [
+      {
+        "model": "linear",
+        "score_name": "balanced_accuracy",
+        "mean_score": 0.9533333333333334,
+        "fold_sd": 0.05055250296034366,
+        "fold_scores": [
+          1.0,
+          0.9666666666666667,
+          0.9,
+          1.0,
+          0.9
+        ]
+      },
+      {
+        "model": "dummy",
+        "score_name": "balanced_accuracy",
+        "mean_score": 0.3333333333333333,
+        "fold_sd": 0.0,
+        "fold_scores": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ]
+      }
+    ],
+    "note": "Development-fold scores only; folds overlap in training and are not independent replicates. No significance claim. Temporal rows must be sorted before calling; group identifiers and time predictors should be excluded if inappropriate."
+  },
+  "learning_curve": {
+    "train_sizes": [
+      36,
+      72,
+      120
+    ],
+    "train_mean": [
+      0.961111111111111,
+      0.9638888888888889,
+      0.9733333333333333
+    ],
+    "validation_mean": [
+      0.9,
+      0.9400000000000001,
+      0.9533333333333334
+    ],
+    "validation_sd": [
+      0.12247448713915893,
+      0.059628479399994376,
+      0.05055250296034366
+    ],
+    "scoring": "accuracy",
+    "note": "Descriptive development learning curve. No extrapolation or guaranteed training sample size; grouped subset sizes may truncate groups."
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "packages": {
+      "deepstatguard": null,
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "scikit-learn": "1.8.0",
+      "pandas": "2.2.3",
+      "torch": "2.10.0+cpu",
+      "tensorflow": null
+    }
+  }
+}

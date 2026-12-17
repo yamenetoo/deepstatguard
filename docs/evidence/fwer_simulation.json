@@ -1,0 +1,18 @@
+{
+  "design": "Equal 0.2 error rates, independent observations and shared main predictor",
+  "replications": 1000,
+  "n": 100,
+  "comparisons": 5,
+  "seed": 2026,
+  "alpha": 0.05,
+  "raw_fwer": 0.12,
+  "holm_fwer": 0.025,
+  "raw_mc_ci": [
+    0.10129926060130913,
+    0.14160907584771276
+  ],
+  "holm_mc_ci": [
+    0.016990131293434067,
+    0.0366452892678433
+  ]
+}

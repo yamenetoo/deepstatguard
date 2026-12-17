@@ -1,0 +1,21 @@
+name: Bug report
+description: Report a reproducible software defect
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: Reproduction steps
+      description: Minimal runnable example using non-sensitive data.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Environment
+      description: Python, package versions, OS and relevant backend.
+    validations:
+      required: true

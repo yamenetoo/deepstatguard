@@ -1,6 +1,3 @@
-> [!IMPORTANT]
-> **Release upload in progress.** This repository currently contains a verified subset of the v0.4.0 documentation and examples. The Python source, packaging files, tests, and remaining evidence have not yet been uploaded. Installation and other links below will work only after the complete source archive is committed. This is not a published release.
-
 <div align="center">
 
 # DeepStatGuard

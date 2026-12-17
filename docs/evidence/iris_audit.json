@@ -1,0 +1,277 @@
+{
+  "version": "0.2.0",
+  "task": "classification",
+  "settings": {
+    "design": "unknown",
+    "test_untouched": true,
+    "alpha": 0.05,
+    "n_resamples": 1000,
+    "random_state": 42
+  },
+  "inference_enabled": false,
+  "inference_blockers": [
+    "IID test observations not declared; cluster/time-aware inference is not implemented."
+  ],
+  "data": {
+    "n_test": 60,
+    "n_train": 90,
+    "exact_feature_overlap_rows": 0,
+    "train_missing": 0,
+    "train_infinite": 0,
+    "train_duplicates": 1,
+    "test_missing": 0,
+    "test_infinite": 0,
+    "test_duplicates": 0,
+    "test_class_counts": {
+      "0": 20,
+      "1": 20,
+      "2": 20
+    },
+    "approx_test_n_for_accuracy_precision": 385,
+    "target_half_width": 0.05
+  },
+  "findings": [
+    {
+      "code": "exact_overlap",
+      "status": "clear",
+      "message": "0 test rows match training feature rows; repeated feature patterns may be legitimate. Exact-row screening is not proof of leakage."
+    },
+    {
+      "code": "train_quality",
+      "status": "warning",
+      "message": "0 missing cells, 0 infinite numeric cells, 1 duplicate rows."
+    },
+    {
+      "code": "test_quality",
+      "status": "clear",
+      "message": "0 missing cells, 0 infinite numeric cells, 0 duplicate rows."
+    },
+    {
+      "code": "id_overlap",
+      "status": "not_checked",
+      "message": "No identifiers supplied."
+    },
+    {
+      "code": "group_overlap",
+      "status": "not_checked",
+      "message": "No identifiers supplied."
+    },
+    {
+      "code": "time_order",
+      "status": "not_checked",
+      "message": "No timestamps supplied."
+    },
+    {
+      "code": "pipeline_provenance",
+      "status": "not_checked",
+      "message": "Preprocessing fit, target leakage, near-duplicates and test-set reuse cannot be established from arrays alone."
+    },
+    {
+      "code": "class_balance",
+      "status": "clear",
+      "message": "Observed class count ratio (minority/majority): 1.000. Threshold 0.2 is a heuristic; a single observed class cannot assess discrimination."
+    },
+    {
+      "code": "generalization_gap",
+      "status": "descriptive",
+      "message": "Positive gap indicates worse test performance; sampling, distribution shift and model fitting can all contribute.",
+      "value": 0.08333333333333337
+    }
+  ],
+  "metrics": {
+    "accuracy": 0.9166666666666666,
+    "balanced_accuracy": 0.9166666666666666,
+    "macro_f1": 0.9161952650324743,
+    "class_counts": [
+      {
+        "label": "0",
+        "n": 20
+      },
+      {
+        "label": "1",
+        "n": 20
+      },
+      {
+        "label": "2",
+        "n": 20
+      }
+    ],
+    "confusion_matrix": [
+      [
+        20,
+        0,
+        0
+      ],
+      [
+        0,
+        19,
+        1
+      ],
+      [
+        0,
+        4,
+        16
+      ]
+    ],
+    "labels": [
+      "0",
+      "1",
+      "2"
+    ],
+    "mcc": 0.8782998231498673,
+    "cohen_kappa": 0.875,
+    "weighted_f1": 0.9161952650324744,
+    "macro_precision": 0.9224211423699916,
+    "macro_recall": 0.9166666666666666,
+    "error_rate": 0.08333333333333333,
+    "per_class": [
+      {
+        "label": "0",
+        "support": 20,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "npv": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "f1": 1.0,
+        "youden_j": 1.0
+      },
+      {
+        "label": "1",
+        "support": 20,
+        "sensitivity": 0.95,
+        "specificity": 0.9,
+        "precision": 0.8260869565217391,
+        "npv": 0.972972972972973,
+        "false_positive_rate": 0.1,
+        "false_negative_rate": 0.05,
+        "f1": 0.8837209302325582,
+        "youden_j": 0.8500000000000001
+      },
+      {
+        "label": "2",
+        "support": 20,
+        "sensitivity": 0.8,
+        "specificity": 0.975,
+        "precision": 0.9411764705882353,
+        "npv": 0.9069767441860465,
+        "false_positive_rate": 0.025,
+        "false_negative_rate": 0.2,
+        "f1": 0.8648648648648649,
+        "youden_j": 0.7749999999999999
+      }
+    ],
+    "calibration": {
+      "top_label_ece": 0.07902156215439038,
+      "multiclass_brier": 0.15160091219298769,
+      "log_loss": 1.1588581631247503,
+      "bins": [
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 1,
+          "accuracy": 0.0,
+          "confidence": 0.7636890122119058
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "n": 59,
+          "accuracy": 0.9322033898305084,
+          "confidence": 0.9996204189330765
+        }
+      ]
+    },
+    "probability_metrics": {
+      "macro_ovr_auc": 0.9916666666666666,
+      "macro_average_precision": 0.9756333644568939,
+      "max_calibration_error": 0.7636890122119058,
+      "mean_predictive_entropy": 0.011093623120908508,
+      "per_class": [
+        {
+          "label": "0",
+          "roc_auc": 1.0,
+          "average_precision": 1.0,
+          "brier": 1.3093257386200174e-33
+        },
+        {
+          "label": "1",
+          "roc_auc": 0.98125,
+          "average_precision": 0.9401315789473683,
+          "brier": 0.07580045609649384
+        },
+        {
+          "label": "2",
+          "roc_auc": 0.9937499999999999,
+          "average_precision": 0.9867685144233131,
+          "brier": 0.07580045609649384
+        }
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "method": "Exact McNemar (equal marginal error probabilities)",
+      "p_value": null,
+      "wins": 0,
+      "losses": 1,
+      "ties": 59,
+      "mean_loss_improvement": -0.016666666666666666,
+      "baseline": "logistic regression"
+    },
+    {
+      "method": "Exact McNemar (equal marginal error probabilities)",
+      "p_value": null,
+      "wins": 35,
+      "losses": 0,
+      "ties": 25,
+      "mean_loss_improvement": 0.5833333333333334,
+      "baseline": "majority"
+    }
+  ],
+  "limitations": [
+    "No diagnostic certifies model validity or detects all leakage.",
+    "Intervals are pointwise, conditional on fitted models and independent test units; not simultaneous or training-variance intervals.",
+    "Holm correction covers supplied pre-specified paired tests only. Regression sign tests assess win/loss probability, not equal mean loss.",
+    "A non-significant result is not proof of equivalence or adequacy.",
+    "No automatic training sample-size, architecture or hyperparameter guarantee."
+  ],
+  "recommendations": [
+    {
+      "priority": "high",
+      "topic": "Evaluation design",
+      "action": "Resolve the listed independence and provenance blockers. Use a fresh independent test set or a justified cluster/time-aware analysis before making inferential claims."
+    },
+    {
+      "priority": "medium",
+      "topic": "Test precision",
+      "action": "The test set is smaller than the conservative normal-approximation planning value of 385. Review the observed interval and sampling design; this is not a training sample-size rule."
+    },
+    {
+      "priority": "review",
+      "topic": "Calibration",
+      "action": "Inspect the reliability diagram and bin counts; evaluate calibration on independent data before using probability-based decisions."
+    },
+    {
+      "priority": "review",
+      "topic": "Generalization",
+      "action": "Training performance is better than test performance. Assess distribution shift, sample variability and validation learning curves before concluding overfitting."
+    },
+    {
+      "priority": "review",
+      "topic": "Comparisons",
+      "action": "Interpret paired effect estimates and uncertainty alongside adjusted p-values where available. Non-rejection does not establish equivalence."
+    },
+    {
+      "priority": "review",
+      "topic": "Training stability",
+      "action": "Repeat training using pre-specified seeds and report all outcomes, not only the best run."
+    },
+    {
+      "priority": "review",
+      "topic": "Reproducibility",
+      "action": "Record data provenance, preprocessing fit scope, software versions, split identifiers and tuning protocol. These cannot be certified from predictions alone."
+    }
+  ]
+}

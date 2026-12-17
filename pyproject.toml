@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "deepstatguard"
+version = "0.4.0"
+description = "Statistical research guidance, model auditing and anytime risk monitoring"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [{name = "Mohamad Yamen Al-Mohamad"}]
+keywords = ["statistical-inference", "deep-learning", "model-validation", "uncertainty", "production-monitoring", "confidence-sequences", "e-processes"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23", "scipy>=1.9", "scikit-learn>=1.2", "pandas>=1.5"]
+classifiers = ["Development Status :: 3 - Alpha", "Intended Audience :: Science/Research", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Artificial Intelligence"]
+[project.urls]
+Homepage = "https://github.com/yamenetoo/deepstatguard"
+Repository = "https://github.com/yamenetoo/deepstatguard"
+Documentation = "https://github.com/yamenetoo/deepstatguard/tree/main/docs"
+Issues = "https://github.com/yamenetoo/deepstatguard/issues"
+[project.optional-dependencies]
+test = ["pytest>=7"]
+torch = ["torch>=2"]
+tensorflow = ["tensorflow>=2.15"]
+plot = ["matplotlib>=3.6"]
+cloud = ["google-cloud-bigquery>=3", "google-cloud-aiplatform>=1"]
+[project.scripts]
+deepstatguard = "deepstatguard.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

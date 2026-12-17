@@ -1,0 +1,1782 @@
+{
+  "config": {
+    "model_id": "demo-v1",
+    "task": "classification",
+    "reference_sha256": "e2efd8311f0637a6784c478c021e399cb827092470bc29021fc17700f6afd6ac",
+    "reference_n": 1200,
+    "schema": {
+      "signal": "numeric",
+      "region": "categorical"
+    },
+    "alpha": 0.05,
+    "enable_inference": true,
+    "risk_limits": {
+      "error": 0.15,
+      "service_failure": 0.03
+    },
+    "error_tolerance": null,
+    "ks_threshold": 0.2,
+    "js_threshold": 0.2,
+    "missing_threshold": 0.05,
+    "min_valid": 30,
+    "metric_limits": {
+      "accuracy": [
+        "min",
+        0.85
+      ],
+      "latency_p95_ms": [
+        "max",
+        150
+      ]
+    },
+    "protocol": 1
+  },
+  "history": [
+    {
+      "alerts": [],
+      "alpha_allocated": 0.025,
+      "alpha_allocated_to_date": 0.025,
+      "alpha_lifetime": 0.05,
+      "batch_id": "window-01",
+      "drift": {
+        "region": {
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.007368189319406376,
+          "kind": "categorical",
+          "missing_increase": 0.0,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "total_variation": 0.008666666666666628,
+          "unseen_rate": 0.0
+        },
+        "signal": {
+          "current_mean": -0.060915645089107996,
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.0515,
+          "kind": "numeric",
+          "missing_increase": 0.0,
+          "reference_mean": 0.00018923066685509583,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "wasserstein": 0.07192478311005052
+        }
+      },
+      "inference_enabled": true,
+      "labeled": true,
+      "look": 1,
+      "model_id": "demo-v1",
+      "n": 1000,
+      "operations": {
+        "latency_mean_ms": 67.14665416358226,
+        "latency_p50_ms": 65.06922104914085,
+        "latency_p95_ms": 100.11392218658686,
+        "latency_p99_ms": 116.88859410675725,
+        "prediction_distribution": {
+          "0": 0.503,
+          "1": 0.497
+        },
+        "service_error_rate": 0.005
+      },
+      "performance": {
+        "accuracy": 0.95,
+        "balanced_accuracy": 0.95007500750075,
+        "class_counts": [
+          {
+            "label": "0",
+            "n": 495
+          },
+          {
+            "label": "1",
+            "n": 505
+          }
+        ],
+        "cohen_kappa": 0.9000059996400216,
+        "confusion_matrix": [
+          [
+            474,
+            21
+          ],
+          [
+            29,
+            476
+          ]
+        ],
+        "error_rate": 0.05,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "macro_f1": 0.9499997999992,
+        "macro_precision": 0.9500462016632598,
+        "macro_recall": 0.95007500750075,
+        "mcc": 0.9001212087030852,
+        "per_class": [
+          {
+            "f1": 0.9498997995991983,
+            "false_negative_rate": 0.04242424242424243,
+            "false_positive_rate": 0.05742574257425743,
+            "label": "0",
+            "npv": 0.9577464788732394,
+            "precision": 0.9423459244532804,
+            "sensitivity": 0.9575757575757575,
+            "specificity": 0.9425742574257425,
+            "support": 495,
+            "youden_j": 0.9001500150015
+          },
+          {
+            "f1": 0.9500998003992016,
+            "false_negative_rate": 0.05742574257425743,
+            "false_positive_rate": 0.04242424242424243,
+            "label": "1",
+            "npv": 0.9423459244532804,
+            "precision": 0.9577464788732394,
+            "sensitivity": 0.9425742574257425,
+            "specificity": 0.9575757575757575,
+            "support": 505,
+            "youden_j": 0.9001500150015
+          }
+        ],
+        "weighted_f1": 0.9500008000032
+      },
+      "risks": [
+        {
+          "endpoint": "error",
+          "events": 50,
+          "limit": 0.15,
+          "lower": 0.034347134853417234,
+          "n": 1000,
+          "risk": 0.05,
+          "status": "within_limit",
+          "upper": 0.06984284704276904
+        },
+        {
+          "endpoint": "service_failure",
+          "events": 5,
+          "limit": 0.03,
+          "lower": 0.0011397988366542355,
+          "n": 1000,
+          "risk": 0.005,
+          "status": "within_limit",
+          "upper": 0.013757538093427888
+        }
+      ],
+      "timestamp": "2026-12-01T00:00:00+00:00"
+    },
+    {
+      "alerts": [],
+      "alpha_allocated": 0.008333333333333333,
+      "alpha_allocated_to_date": 0.03333333333333333,
+      "alpha_lifetime": 0.05,
+      "batch_id": "window-02",
+      "drift": {
+        "region": {
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.012466267440569093,
+          "kind": "categorical",
+          "missing_increase": 0.0,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "total_variation": 0.014666666666666633,
+          "unseen_rate": 0.0
+        },
+        "signal": {
+          "current_mean": -0.020859677430410086,
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.033666666666666664,
+          "kind": "numeric",
+          "missing_increase": 0.0,
+          "reference_mean": 0.00018923066685509583,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "wasserstein": 0.04507646556856792
+        }
+      },
+      "inference_enabled": true,
+      "labeled": true,
+      "look": 2,
+      "model_id": "demo-v1",
+      "n": 1000,
+      "operations": {
+        "latency_mean_ms": 66.5819580366474,
+        "latency_p50_ms": 64.13414812933794,
+        "latency_p95_ms": 96.29431926779142,
+        "latency_p99_ms": 118.32450067729184,
+        "prediction_distribution": {
+          "0": 0.488,
+          "1": 0.512
+        },
+        "service_error_rate": 0.006
+      },
+      "performance": {
+        "accuracy": 0.968,
+        "balanced_accuracy": 0.9681747544818085,
+        "class_counts": [
+          {
+            "label": "0",
+            "n": 482
+          },
+          {
+            "label": "1",
+            "n": 518
+          }
+        ],
+        "cohen_kappa": 0.9359446561829421,
+        "confusion_matrix": [
+          [
+            469,
+            13
+          ],
+          [
+            19,
+            499
+          ]
+        ],
+        "error_rate": 0.032,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "macro_f1": 0.967971174056651,
+        "macro_precision": 0.9678374743852459,
+        "macro_recall": 0.9681747544818085,
+        "mcc": 0.9360121680997567,
+        "per_class": [
+          {
+            "f1": 0.9670103092783505,
+            "false_negative_rate": 0.026970954356846474,
+            "false_positive_rate": 0.03667953667953668,
+            "label": "0",
+            "npv": 0.974609375,
+            "precision": 0.9610655737704918,
+            "sensitivity": 0.9730290456431535,
+            "specificity": 0.9633204633204633,
+            "support": 482,
+            "youden_j": 0.9363495089636169
+          },
+          {
+            "f1": 0.9689320388349515,
+            "false_negative_rate": 0.03667953667953668,
+            "false_positive_rate": 0.026970954356846474,
+            "label": "1",
+            "npv": 0.9610655737704918,
+            "precision": 0.974609375,
+            "sensitivity": 0.9633204633204633,
+            "specificity": 0.9730290456431535,
+            "support": 518,
+            "youden_j": 0.9363495089636169
+          }
+        ],
+        "weighted_f1": 0.9680057651886698
+      },
+      "risks": [
+        {
+          "endpoint": "error",
+          "events": 32,
+          "limit": 0.15,
+          "lower": 0.018285498065743543,
+          "n": 1000,
+          "risk": 0.032,
+          "status": "within_limit",
+          "upper": 0.05135538769686467
+        },
+        {
+          "endpoint": "service_failure",
+          "events": 6,
+          "limit": 0.03,
+          "lower": 0.0012844730225761894,
+          "n": 1000,
+          "risk": 0.006,
+          "status": "within_limit",
+          "upper": 0.016891931693744436
+        }
+      ],
+      "timestamp": "2026-12-02T00:00:00+00:00"
+    },
+    {
+      "alerts": [],
+      "alpha_allocated": 0.004166666666666667,
+      "alpha_allocated_to_date": 0.037500000000000006,
+      "alpha_lifetime": 0.05,
+      "batch_id": "window-03",
+      "drift": {
+        "region": {
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.02520546040827698,
+          "kind": "categorical",
+          "missing_increase": 0.0,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "total_variation": 0.029666666666666647,
+          "unseen_rate": 0.0
+        },
+        "signal": {
+          "current_mean": 0.009424971363767458,
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.021833333333333333,
+          "kind": "numeric",
+          "missing_increase": 0.0,
+          "reference_mean": 0.00018923066685509583,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "wasserstein": 0.030398536475648448
+        }
+      },
+      "inference_enabled": true,
+      "labeled": true,
+      "look": 3,
+      "model_id": "demo-v1",
+      "n": 1000,
+      "operations": {
+        "latency_mean_ms": 67.91756476039639,
+        "latency_p50_ms": 64.97256421456692,
+        "latency_p95_ms": 100.23208185483202,
+        "latency_p99_ms": 119.28793505765115,
+        "prediction_distribution": {
+          "0": 0.491,
+          "1": 0.509
+        },
+        "service_error_rate": 0.006
+      },
+      "performance": {
+        "accuracy": 0.951,
+        "balanced_accuracy": 0.951000400160064,
+        "class_counts": [
+          {
+            "label": "0",
+            "n": 490
+          },
+          {
+            "label": "1",
+            "n": 510
+          }
+        ],
+        "cohen_kappa": 0.9019647072946261,
+        "confusion_matrix": [
+          [
+            466,
+            24
+          ],
+          [
+            25,
+            485
+          ]
+        ],
+        "error_rate": 0.049,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "macro_f1": 0.950982304611965,
+        "macro_precision": 0.9509661130206186,
+        "macro_recall": 0.951000400160064,
+        "mcc": 0.9019665125289912,
+        "per_class": [
+          {
+            "f1": 0.9500509683995922,
+            "false_negative_rate": 0.04897959183673469,
+            "false_positive_rate": 0.049019607843137254,
+            "label": "0",
+            "npv": 0.9528487229862476,
+            "precision": 0.9490835030549898,
+            "sensitivity": 0.9510204081632653,
+            "specificity": 0.9509803921568627,
+            "support": 490,
+            "youden_j": 0.9020008003201281
+          },
+          {
+            "f1": 0.9519136408243376,
+            "false_negative_rate": 0.049019607843137254,
+            "false_positive_rate": 0.04897959183673469,
+            "label": "1",
+            "npv": 0.9490835030549898,
+            "precision": 0.9528487229862476,
+            "sensitivity": 0.9509803921568627,
+            "specificity": 0.9510204081632653,
+            "support": 510,
+            "youden_j": 0.9020008003201281
+          }
+        ],
+        "weighted_f1": 0.9510009313362123
+      },
+      "risks": [
+        {
+          "endpoint": "error",
+          "events": 49,
+          "limit": 0.15,
+          "lower": 0.030512896136614967,
+          "n": 1000,
+          "risk": 0.049,
+          "status": "within_limit",
+          "upper": 0.07365395454809474
+        },
+        {
+          "endpoint": "service_failure",
+          "events": 6,
+          "limit": 0.03,
+          "lower": 0.0011182317682204923,
+          "n": 1000,
+          "risk": 0.006,
+          "status": "within_limit",
+          "upper": 0.01789471603312165
+        }
+      ],
+      "timestamp": "2026-12-03T00:00:00+00:00"
+    },
+    {
+      "alerts": [],
+      "alpha_allocated": 0.0025,
+      "alpha_allocated_to_date": 0.04,
+      "alpha_lifetime": 0.05,
+      "batch_id": "window-04",
+      "drift": {
+        "region": {
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.03624529628020927,
+          "kind": "categorical",
+          "missing_increase": 0.0,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "total_variation": 0.04266666666666666,
+          "unseen_rate": 0.0
+        },
+        "signal": {
+          "current_mean": 0.027714374050476828,
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.03883333333333333,
+          "kind": "numeric",
+          "missing_increase": 0.0,
+          "reference_mean": 0.00018923066685509583,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "wasserstein": 0.04161843369750037
+        }
+      },
+      "inference_enabled": true,
+      "labeled": false,
+      "look": 4,
+      "model_id": "demo-v1",
+      "n": 1000,
+      "operations": {
+        "latency_mean_ms": 67.4752323602712,
+        "latency_p50_ms": 65.20232577494635,
+        "latency_p95_ms": 97.04297745771082,
+        "latency_p99_ms": 109.06401132034829,
+        "prediction_distribution": {
+          "0": 0.489,
+          "1": 0.511
+        },
+        "service_error_rate": 0.003
+      },
+      "performance": {},
+      "risks": [
+        {
+          "endpoint": "error",
+          "events": null,
+          "limit": 0.15,
+          "lower": null,
+          "n": 0,
+          "risk": null,
+          "status": "not_assessed",
+          "upper": null
+        },
+        {
+          "endpoint": "service_failure",
+          "events": 3,
+          "limit": 0.03,
+          "lower": 0.00016189482085470083,
+          "n": 1000,
+          "risk": 0.003,
+          "status": "within_limit",
+          "upper": 0.013582264627020934
+        }
+      ],
+      "timestamp": "2026-12-04T00:00:00+00:00"
+    },
+    {
+      "alerts": [],
+      "alpha_allocated": 0.0016666666666666668,
+      "alpha_allocated_to_date": 0.041666666666666664,
+      "alpha_lifetime": 0.05,
+      "batch_id": "window-05",
+      "drift": {
+        "region": {
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.0022677721756117495,
+          "kind": "categorical",
+          "missing_increase": 0.0,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "total_variation": 0.0026666666666666228,
+          "unseen_rate": 0.0
+        },
+        "signal": {
+          "current_mean": -0.0020492768487043057,
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.017166666666666667,
+          "kind": "numeric",
+          "missing_increase": 0.0,
+          "reference_mean": 0.00018923066685509583,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "wasserstein": 0.028676628616025594
+        }
+      },
+      "inference_enabled": true,
+      "labeled": true,
+      "look": 5,
+      "model_id": "demo-v1",
+      "n": 1000,
+      "operations": {
+        "latency_mean_ms": 68.15743465721177,
+        "latency_p50_ms": 65.26087960058183,
+        "latency_p95_ms": 103.81590415107826,
+        "latency_p99_ms": 124.86974951609548,
+        "prediction_distribution": {
+          "0": 0.494,
+          "1": 0.506
+        },
+        "service_error_rate": 0.002
+      },
+      "performance": {
+        "accuracy": 0.94,
+        "balanced_accuracy": 0.9403546996907992,
+        "class_counts": [
+          {
+            "label": "0",
+            "n": 482
+          },
+          {
+            "label": "1",
+            "n": 518
+          }
+        ],
+        "cohen_kappa": 0.8799481375954412,
+        "confusion_matrix": [
+          [
+            458,
+            24
+          ],
+          [
+            36,
+            482
+          ]
+        ],
+        "error_rate": 0.06,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "macro_f1": 0.9399654200819672,
+        "macro_precision": 0.9398473380166744,
+        "macro_recall": 0.9403546996907992,
+        "mcc": 0.8802018914820171,
+        "per_class": [
+          {
+            "f1": 0.9385245901639344,
+            "false_negative_rate": 0.04979253112033195,
+            "false_positive_rate": 0.0694980694980695,
+            "label": "0",
+            "npv": 0.9525691699604744,
+            "precision": 0.9271255060728745,
+            "sensitivity": 0.950207468879668,
+            "specificity": 0.9305019305019305,
+            "support": 482,
+            "youden_j": 0.8807093993815984
+          },
+          {
+            "f1": 0.94140625,
+            "false_negative_rate": 0.0694980694980695,
+            "false_positive_rate": 0.04979253112033195,
+            "label": "1",
+            "npv": 0.9271255060728745,
+            "precision": 0.9525691699604744,
+            "sensitivity": 0.9305019305019305,
+            "specificity": 0.950207468879668,
+            "support": 518,
+            "youden_j": 0.8807093993815984
+          }
+        ],
+        "weighted_f1": 0.9400172899590163
+      },
+      "risks": [
+        {
+          "endpoint": "error",
+          "events": 60,
+          "limit": 0.15,
+          "lower": 0.03785882584241113,
+          "n": 1000,
+          "risk": 0.06,
+          "status": "within_limit",
+          "upper": 0.08913923837021526
+        },
+        {
+          "endpoint": "service_failure",
+          "events": 2,
+          "limit": 0.03,
+          "lower": 2.9163182938101044e-05,
+          "n": 1000,
+          "risk": 0.002,
+          "status": "within_limit",
+          "upper": 0.012203400750084229
+        }
+      ],
+      "timestamp": "2026-12-05T00:00:00+00:00"
+    },
+    {
+      "alerts": [],
+      "alpha_allocated": 0.0011904761904761906,
+      "alpha_allocated_to_date": 0.042857142857142864,
+      "alpha_lifetime": 0.05,
+      "batch_id": "window-06",
+      "drift": {
+        "region": {
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.018411929822913415,
+          "kind": "categorical",
+          "missing_increase": 0.0,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "total_variation": 0.02166666666666664,
+          "unseen_rate": 0.0
+        },
+        "signal": {
+          "current_mean": -0.00046657106723336383,
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.024666666666666667,
+          "kind": "numeric",
+          "missing_increase": 0.0,
+          "reference_mean": 0.00018923066685509583,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "wasserstein": 0.030945770833555458
+        }
+      },
+      "inference_enabled": true,
+      "labeled": true,
+      "look": 6,
+      "model_id": "demo-v1",
+      "n": 1000,
+      "operations": {
+        "latency_mean_ms": 67.05228604858252,
+        "latency_p50_ms": 64.95541258774867,
+        "latency_p95_ms": 96.68657388726746,
+        "latency_p99_ms": 112.29168257765224,
+        "prediction_distribution": {
+          "0": 0.511,
+          "1": 0.489
+        },
+        "service_error_rate": 0.007
+      },
+      "performance": {
+        "accuracy": 0.945,
+        "balanced_accuracy": 0.9449404761904762,
+        "class_counts": [
+          {
+            "label": "0",
+            "n": 504
+          },
+          {
+            "label": "1",
+            "n": 496
+          }
+        ],
+        "cohen_kappa": 0.8899806365920402,
+        "confusion_matrix": [
+          [
+            480,
+            24
+          ],
+          [
+            31,
+            465
+          ]
+        ],
+        "error_rate": 0.055,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "macro_f1": 0.9449876222149984,
+        "macro_precision": 0.9451274416817739,
+        "macro_recall": 0.9449404761904762,
+        "mcc": 0.8900678982354929,
+        "per_class": [
+          {
+            "f1": 0.9458128078817734,
+            "false_negative_rate": 0.047619047619047616,
+            "false_positive_rate": 0.0625,
+            "label": "0",
+            "npv": 0.950920245398773,
+            "precision": 0.9393346379647749,
+            "sensitivity": 0.9523809523809523,
+            "specificity": 0.9375,
+            "support": 504,
+            "youden_j": 0.8898809523809523
+          },
+          {
+            "f1": 0.9441624365482234,
+            "false_negative_rate": 0.0625,
+            "false_positive_rate": 0.047619047619047616,
+            "label": "1",
+            "npv": 0.9393346379647749,
+            "precision": 0.950920245398773,
+            "sensitivity": 0.9375,
+            "specificity": 0.9523809523809523,
+            "support": 496,
+            "youden_j": 0.8898809523809523
+          }
+        ],
+        "weighted_f1": 0.9449942237003327
+      },
+      "risks": [
+        {
+          "endpoint": "error",
+          "events": 55,
+          "limit": 0.15,
+          "lower": 0.03341165085020616,
+          "n": 1000,
+          "risk": 0.055,
+          "status": "within_limit",
+          "upper": 0.08404472750824177
+        },
+        {
+          "endpoint": "service_failure",
+          "events": 7,
+          "limit": 0.03,
+          "lower": 0.0012376864285093545,
+          "n": 1000,
+          "risk": 0.007,
+          "status": "within_limit",
+          "upper": 0.021255321336517544
+        }
+      ],
+      "timestamp": "2026-12-06T00:00:00+00:00"
+    },
+    {
+      "alerts": [
+        {
+          "code": "feature_drift",
+          "subject": "signal",
+          "threshold": 0.2,
+          "value": 0.5006666666666667
+        },
+        {
+          "code": "feature_drift",
+          "subject": "region",
+          "threshold": 0.2,
+          "value": 0.44711605505585217
+        },
+        {
+          "code": "operational_limit",
+          "subject": "accuracy",
+          "threshold": 0.85,
+          "value": 0.727
+        },
+        {
+          "code": "operational_limit",
+          "subject": "latency_p95_ms",
+          "threshold": 150,
+          "value": 268.77288194037897
+        },
+        {
+          "code": "statistical_risk_exceeded",
+          "subject": "error",
+          "threshold": 0.15,
+          "value": 0.273
+        },
+        {
+          "code": "statistical_risk_exceeded",
+          "subject": "service_failure",
+          "threshold": 0.03,
+          "value": 0.103
+        }
+      ],
+      "alpha_allocated": 0.0008928571428571429,
+      "alpha_allocated_to_date": 0.043750000000000004,
+      "alpha_lifetime": 0.05,
+      "batch_id": "window-07",
+      "drift": {
+        "region": {
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.44711605505585217,
+          "kind": "categorical",
+          "missing_increase": 0.0,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "total_variation": 0.346,
+          "unseen_rate": 0.346
+        },
+        "signal": {
+          "current_mean": 1.302775841968226,
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.5006666666666667,
+          "kind": "numeric",
+          "missing_increase": 0.0,
+          "reference_mean": 0.00018923066685509583,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "wasserstein": 1.3025866113013709
+        }
+      },
+      "inference_enabled": true,
+      "labeled": true,
+      "look": 7,
+      "model_id": "demo-v1",
+      "n": 1000,
+      "operations": {
+        "latency_mean_ms": 185.5928474366339,
+        "latency_p50_ms": 180.44610300225565,
+        "latency_p95_ms": 268.77288194037897,
+        "latency_p99_ms": 325.19339747375574,
+        "prediction_distribution": {
+          "0": 0.472,
+          "1": 0.528
+        },
+        "service_error_rate": 0.103
+      },
+      "performance": {
+        "accuracy": 0.727,
+        "balanced_accuracy": 0.7264936229134902,
+        "class_counts": [
+          {
+            "label": "0",
+            "n": 489
+          },
+          {
+            "label": "1",
+            "n": 511
+          }
+        ],
+        "cohen_kappa": 0.4533264982458389,
+        "confusion_matrix": [
+          [
+            344,
+            145
+          ],
+          [
+            128,
+            383
+          ]
+        ],
+        "error_rate": 0.273,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "macro_f1": 0.7265841344685267,
+        "macro_precision": 0.7270961736004109,
+        "macro_recall": 0.7264936229134902,
+        "mcc": 0.453589396298229,
+        "per_class": [
+          {
+            "f1": 0.7159209157127991,
+            "false_negative_rate": 0.2965235173824131,
+            "false_positive_rate": 0.25048923679060664,
+            "label": "0",
+            "npv": 0.7253787878787878,
+            "precision": 0.7288135593220338,
+            "sensitivity": 0.7034764826175869,
+            "specificity": 0.7495107632093934,
+            "support": 489,
+            "youden_j": 0.45298724582698036
+          },
+          {
+            "f1": 0.737247353224254,
+            "false_negative_rate": 0.25048923679060664,
+            "false_positive_rate": 0.2965235173824131,
+            "label": "1",
+            "npv": 0.7288135593220338,
+            "precision": 0.7253787878787878,
+            "sensitivity": 0.7495107632093934,
+            "specificity": 0.7034764826175869,
+            "support": 511,
+            "youden_j": 0.45298724582698036
+          }
+        ],
+        "weighted_f1": 0.7268187252811527
+      },
+      "risks": [
+        {
+          "endpoint": "error",
+          "events": 273,
+          "limit": 0.15,
+          "lower": 0.22514614835304705,
+          "n": 1000,
+          "risk": 0.273,
+          "status": "above_limit",
+          "upper": 0.3247754239662405
+        },
+        {
+          "endpoint": "service_failure",
+          "events": 103,
+          "limit": 0.03,
+          "lower": 0.07222613991215557,
+          "n": 1000,
+          "risk": 0.103,
+          "status": "above_limit",
+          "upper": 0.140671788432523
+        }
+      ],
+      "timestamp": "2026-12-07T00:00:00+00:00"
+    },
+    {
+      "alerts": [
+        {
+          "code": "feature_drift",
+          "subject": "signal",
+          "threshold": 0.2,
+          "value": 0.49083333333333334
+        },
+        {
+          "code": "feature_drift",
+          "subject": "region",
+          "threshold": 0.2,
+          "value": 0.4466010565981185
+        },
+        {
+          "code": "operational_limit",
+          "subject": "accuracy",
+          "threshold": 0.85,
+          "value": 0.721
+        },
+        {
+          "code": "operational_limit",
+          "subject": "latency_p95_ms",
+          "threshold": 150,
+          "value": 262.63538110867137
+        },
+        {
+          "code": "statistical_risk_exceeded",
+          "subject": "error",
+          "threshold": 0.15,
+          "value": 0.279
+        },
+        {
+          "code": "statistical_risk_exceeded",
+          "subject": "service_failure",
+          "threshold": 0.03,
+          "value": 0.094
+        }
+      ],
+      "alpha_allocated": 0.0006944444444444445,
+      "alpha_allocated_to_date": 0.044444444444444446,
+      "alpha_lifetime": 0.05,
+      "batch_id": "window-08",
+      "drift": {
+        "region": {
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.4466010565981185,
+          "kind": "categorical",
+          "missing_increase": 0.0,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "total_variation": 0.344,
+          "unseen_rate": 0.344
+        },
+        "signal": {
+          "current_mean": 1.2506589137999502,
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.49083333333333334,
+          "kind": "numeric",
+          "missing_increase": 0.0,
+          "reference_mean": 0.00018923066685509583,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "wasserstein": 1.2504696831330946
+        }
+      },
+      "inference_enabled": true,
+      "labeled": true,
+      "look": 8,
+      "model_id": "demo-v1",
+      "n": 1000,
+      "operations": {
+        "latency_mean_ms": 182.49550490348048,
+        "latency_p50_ms": 176.0359699299678,
+        "latency_p95_ms": 262.63538110867137,
+        "latency_p99_ms": 309.92762755991527,
+        "prediction_distribution": {
+          "0": 0.474,
+          "1": 0.526
+        },
+        "service_error_rate": 0.094
+      },
+      "performance": {
+        "accuracy": 0.721,
+        "balanced_accuracy": 0.7211639619026284,
+        "class_counts": [
+          {
+            "label": "0",
+            "n": 503
+          },
+          {
+            "label": "1",
+            "n": 497
+          }
+        ],
+        "cohen_kappa": 0.4421740416989899,
+        "confusion_matrix": [
+          [
+            349,
+            154
+          ],
+          [
+            125,
+            372
+          ]
+        ],
+        "error_rate": 0.279,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "macro_f1": 0.7208523308830371,
+        "macro_precision": 0.7217556272159921,
+        "macro_recall": 0.7211639619026284,
+        "mcc": 0.4429191939362807,
+        "per_class": [
+          {
+            "f1": 0.714431934493347,
+            "false_negative_rate": 0.3061630218687873,
+            "false_positive_rate": 0.2515090543259557,
+            "label": "0",
+            "npv": 0.7072243346007605,
+            "precision": 0.7362869198312236,
+            "sensitivity": 0.6938369781312127,
+            "specificity": 0.7484909456740443,
+            "support": 503,
+            "youden_j": 0.4423279238052569
+          },
+          {
+            "f1": 0.7272727272727273,
+            "false_negative_rate": 0.2515090543259557,
+            "false_positive_rate": 0.3061630218687873,
+            "label": "1",
+            "npv": 0.7362869198312236,
+            "precision": 0.7072243346007605,
+            "sensitivity": 0.7484909456740443,
+            "specificity": 0.6938369781312127,
+            "support": 497,
+            "youden_j": 0.4423279238052569
+          }
+        ],
+        "weighted_f1": 0.720813808504699
+      },
+      "risks": [
+        {
+          "endpoint": "error",
+          "events": 279,
+          "limit": 0.15,
+          "lower": 0.22990022029208151,
+          "n": 1000,
+          "risk": 0.279,
+          "status": "above_limit",
+          "upper": 0.33205559627209186
+        },
+        {
+          "endpoint": "service_failure",
+          "events": 94,
+          "limit": 0.03,
+          "lower": 0.06415759379784272,
+          "n": 1000,
+          "risk": 0.094,
+          "status": "above_limit",
+          "upper": 0.13115619236463202
+        }
+      ],
+      "timestamp": "2026-12-08T00:00:00+00:00"
+    },
+    {
+      "alerts": [
+        {
+          "code": "feature_drift",
+          "subject": "signal",
+          "threshold": 0.2,
+          "value": 0.5056666666666667
+        },
+        {
+          "code": "feature_drift",
+          "subject": "region",
+          "threshold": 0.2,
+          "value": 0.4295007183288491
+        },
+        {
+          "code": "operational_limit",
+          "subject": "accuracy",
+          "threshold": 0.85,
+          "value": 0.69
+        },
+        {
+          "code": "operational_limit",
+          "subject": "latency_p95_ms",
+          "threshold": 150,
+          "value": 267.6468098724451
+        },
+        {
+          "code": "statistical_risk_exceeded",
+          "subject": "error",
+          "threshold": 0.15,
+          "value": 0.31
+        },
+        {
+          "code": "statistical_risk_exceeded",
+          "subject": "service_failure",
+          "threshold": 0.03,
+          "value": 0.097
+        }
+      ],
+      "alpha_allocated": 0.0005555555555555556,
+      "alpha_allocated_to_date": 0.045,
+      "alpha_lifetime": 0.05,
+      "batch_id": "window-09",
+      "drift": {
+        "region": {
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.4295007183288491,
+          "kind": "categorical",
+          "missing_increase": 0.0,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "total_variation": 0.32299999999999995,
+          "unseen_rate": 0.323
+        },
+        "signal": {
+          "current_mean": 1.3160297095840066,
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.5056666666666667,
+          "kind": "numeric",
+          "missing_increase": 0.0,
+          "reference_mean": 0.00018923066685509583,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "wasserstein": 1.3158404789171516
+        }
+      },
+      "inference_enabled": true,
+      "labeled": true,
+      "look": 9,
+      "model_id": "demo-v1",
+      "n": 1000,
+      "operations": {
+        "latency_mean_ms": 185.04125415230357,
+        "latency_p50_ms": 179.68301696969036,
+        "latency_p95_ms": 267.6468098724451,
+        "latency_p99_ms": 308.62170973575786,
+        "prediction_distribution": {
+          "0": 0.511,
+          "1": 0.489
+        },
+        "service_error_rate": 0.097
+      },
+      "performance": {
+        "accuracy": 0.69,
+        "balanced_accuracy": 0.6898454613533245,
+        "class_counts": [
+          {
+            "label": "0",
+            "n": 517
+          },
+          {
+            "label": "1",
+            "n": 483
+          }
+        ],
+        "cohen_kappa": 0.37953589284785016,
+        "confusion_matrix": [
+          [
+            359,
+            158
+          ],
+          [
+            152,
+            331
+          ]
+        ],
+        "error_rate": 0.31,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "macro_f1": 0.6897567693071367,
+        "macro_precision": 0.6897178234265384,
+        "macro_recall": 0.6898454613533245,
+        "mcc": 0.37956326331909274,
+        "per_class": [
+          {
+            "f1": 0.6984435797665369,
+            "false_negative_rate": 0.3056092843326886,
+            "false_positive_rate": 0.3146997929606625,
+            "label": "0",
+            "npv": 0.6768916155419223,
+            "precision": 0.7025440313111546,
+            "sensitivity": 0.6943907156673114,
+            "specificity": 0.6853002070393375,
+            "support": 517,
+            "youden_j": 0.37969092270664895
+          },
+          {
+            "f1": 0.6810699588477366,
+            "false_negative_rate": 0.3146997929606625,
+            "false_positive_rate": 0.3056092843326886,
+            "label": "1",
+            "npv": 0.7025440313111546,
+            "precision": 0.6768916155419223,
+            "sensitivity": 0.6853002070393375,
+            "specificity": 0.6943907156673114,
+            "support": 483,
+            "youden_j": 0.37969092270664895
+          }
+        ],
+        "weighted_f1": 0.6900521208627562
+      },
+      "risks": [
+        {
+          "endpoint": "error",
+          "events": 310,
+          "limit": 0.15,
+          "lower": 0.25826465444150687,
+          "n": 1000,
+          "risk": 0.31,
+          "status": "above_limit",
+          "upper": 0.36524066944761824
+        },
+        {
+          "endpoint": "service_failure",
+          "events": 97,
+          "limit": 0.03,
+          "lower": 0.06623821339544846,
+          "n": 1000,
+          "risk": 0.097,
+          "status": "above_limit",
+          "upper": 0.13524428199759372
+        }
+      ],
+      "timestamp": "2026-12-09T00:00:00+00:00"
+    },
+    {
+      "alerts": [
+        {
+          "code": "feature_drift",
+          "subject": "signal",
+          "threshold": 0.2,
+          "value": 0.461
+        },
+        {
+          "code": "feature_drift",
+          "subject": "region",
+          "threshold": 0.2,
+          "value": 0.4252203035359749
+        },
+        {
+          "code": "operational_limit",
+          "subject": "accuracy",
+          "threshold": 0.85,
+          "value": 0.727
+        },
+        {
+          "code": "operational_limit",
+          "subject": "latency_p95_ms",
+          "threshold": 150,
+          "value": 268.70689706178155
+        },
+        {
+          "code": "statistical_risk_exceeded",
+          "subject": "error",
+          "threshold": 0.15,
+          "value": 0.273
+        },
+        {
+          "code": "statistical_risk_exceeded",
+          "subject": "service_failure",
+          "threshold": 0.03,
+          "value": 0.076
+        }
+      ],
+      "alpha_allocated": 0.00045454545454545455,
+      "alpha_allocated_to_date": 0.045454545454545456,
+      "alpha_lifetime": 0.05,
+      "batch_id": "window-10",
+      "drift": {
+        "region": {
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.4252203035359749,
+          "kind": "categorical",
+          "missing_increase": 0.0,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "total_variation": 0.31699999999999995,
+          "unseen_rate": 0.317
+        },
+        "signal": {
+          "current_mean": 1.2762986206996143,
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.461,
+          "kind": "numeric",
+          "missing_increase": 0.0,
+          "reference_mean": 0.00018923066685509583,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "wasserstein": 1.276109390032759
+        }
+      },
+      "inference_enabled": true,
+      "labeled": true,
+      "look": 10,
+      "model_id": "demo-v1",
+      "n": 1000,
+      "operations": {
+        "latency_mean_ms": 185.10895516566683,
+        "latency_p50_ms": 180.59221790887113,
+        "latency_p95_ms": 268.70689706178155,
+        "latency_p99_ms": 319.97430575818703,
+        "prediction_distribution": {
+          "0": 0.481,
+          "1": 0.519
+        },
+        "service_error_rate": 0.076
+      },
+      "performance": {
+        "accuracy": 0.727,
+        "balanced_accuracy": 0.7268046598710214,
+        "class_counts": [
+          {
+            "label": "0",
+            "n": 494
+          },
+          {
+            "label": "1",
+            "n": 506
+          }
+        ],
+        "cohen_kappa": 0.45375091041514937,
+        "confusion_matrix": [
+          [
+            351,
+            143
+          ],
+          [
+            130,
+            376
+          ]
+        ],
+        "error_rate": 0.273,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "macro_f1": 0.7268292682926829,
+        "macro_precision": 0.7270999323022445,
+        "macro_recall": 0.7268046598710214,
+        "mcc": 0.45390449613345996,
+        "per_class": [
+          {
+            "f1": 0.72,
+            "false_negative_rate": 0.2894736842105263,
+            "false_positive_rate": 0.25691699604743085,
+            "label": "0",
+            "npv": 0.7244701348747592,
+            "precision": 0.7297297297297297,
+            "sensitivity": 0.7105263157894737,
+            "specificity": 0.7430830039525692,
+            "support": 494,
+            "youden_j": 0.45360931974204277
+          },
+          {
+            "f1": 0.7336585365853658,
+            "false_negative_rate": 0.25691699604743085,
+            "false_positive_rate": 0.2894736842105263,
+            "label": "1",
+            "npv": 0.7297297297297297,
+            "precision": 0.7244701348747592,
+            "sensitivity": 0.7430830039525692,
+            "specificity": 0.7105263157894737,
+            "support": 506,
+            "youden_j": 0.45360931974204277
+          }
+        ],
+        "weighted_f1": 0.7269112195121952
+      },
+      "risks": [
+        {
+          "endpoint": "error",
+          "events": 273,
+          "limit": 0.15,
+          "lower": 0.22288532778107156,
+          "n": 1000,
+          "risk": 0.273,
+          "status": "above_limit",
+          "upper": 0.3274182026792765
+        },
+        {
+          "endpoint": "service_failure",
+          "events": 76,
+          "limit": 0.03,
+          "lower": 0.04863697595253219,
+          "n": 1000,
+          "risk": 0.076,
+          "status": "above_limit",
+          "upper": 0.11146350600920973
+        }
+      ],
+      "timestamp": "2026-12-10T00:00:00+00:00"
+    },
+    {
+      "alerts": [
+        {
+          "code": "feature_drift",
+          "subject": "signal",
+          "threshold": 0.2,
+          "value": 0.4731666666666667
+        },
+        {
+          "code": "feature_drift",
+          "subject": "region",
+          "threshold": 0.2,
+          "value": 0.44582416179251655
+        },
+        {
+          "code": "operational_limit",
+          "subject": "accuracy",
+          "threshold": 0.85,
+          "value": 0.7
+        },
+        {
+          "code": "operational_limit",
+          "subject": "latency_p95_ms",
+          "threshold": 150,
+          "value": 275.16201384554716
+        },
+        {
+          "code": "statistical_risk_exceeded",
+          "subject": "error",
+          "threshold": 0.15,
+          "value": 0.3
+        },
+        {
+          "code": "statistical_risk_exceeded",
+          "subject": "service_failure",
+          "threshold": 0.03,
+          "value": 0.09
+        }
+      ],
+      "alpha_allocated": 0.0003787878787878788,
+      "alpha_allocated_to_date": 0.04583333333333334,
+      "alpha_lifetime": 0.05,
+      "batch_id": "window-11",
+      "drift": {
+        "region": {
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.44582416179251655,
+          "kind": "categorical",
+          "missing_increase": 0.0,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "total_variation": 0.344,
+          "unseen_rate": 0.344
+        },
+        "signal": {
+          "current_mean": 1.2749404328901783,
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.4731666666666667,
+          "kind": "numeric",
+          "missing_increase": 0.0,
+          "reference_mean": 0.00018923066685509583,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "wasserstein": 1.2747512022233234
+        }
+      },
+      "inference_enabled": true,
+      "labeled": true,
+      "look": 11,
+      "model_id": "demo-v1",
+      "n": 1000,
+      "operations": {
+        "latency_mean_ms": 187.27171220336547,
+        "latency_p50_ms": 181.2016961082322,
+        "latency_p95_ms": 275.16201384554716,
+        "latency_p99_ms": 315.0187738922298,
+        "prediction_distribution": {
+          "0": 0.529,
+          "1": 0.471
+        },
+        "service_error_rate": 0.09
+      },
+      "performance": {
+        "accuracy": 0.7,
+        "balanced_accuracy": 0.699380781408232,
+        "class_counts": [
+          {
+            "label": "0",
+            "n": 513
+          },
+          {
+            "label": "1",
+            "n": 487
+          }
+        ],
+        "cohen_kappa": 0.3990938335009193,
+        "confusion_matrix": [
+          [
+            371,
+            142
+          ],
+          [
+            158,
+            329
+          ]
+        ],
+        "error_rate": 0.3,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "macro_f1": 0.6994698648415805,
+        "macro_precision": 0.6999185259211989,
+        "macro_recall": 0.699380781408232,
+        "mcc": 0.39929894523352055,
+        "per_class": [
+          {
+            "f1": 0.7120921305182342,
+            "false_negative_rate": 0.27680311890838205,
+            "false_positive_rate": 0.324435318275154,
+            "label": "0",
+            "npv": 0.6985138004246284,
+            "precision": 0.7013232514177694,
+            "sensitivity": 0.723196881091618,
+            "specificity": 0.675564681724846,
+            "support": 513,
+            "youden_j": 0.398761562816464
+          },
+          {
+            "f1": 0.6868475991649269,
+            "false_negative_rate": 0.324435318275154,
+            "false_positive_rate": 0.27680311890838205,
+            "label": "1",
+            "npv": 0.7013232514177694,
+            "precision": 0.6985138004246284,
+            "sensitivity": 0.675564681724846,
+            "specificity": 0.723196881091618,
+            "support": 487,
+            "youden_j": 0.398761562816464
+          }
+        ],
+        "weighted_f1": 0.6997980437491735
+      },
+      "risks": [
+        {
+          "endpoint": "error",
+          "events": 300,
+          "limit": 0.15,
+          "lower": 0.24753584406513726,
+          "n": 1000,
+          "risk": 0.3,
+          "status": "above_limit",
+          "upper": 0.3563456616707212
+        },
+        {
+          "endpoint": "service_failure",
+          "events": 90,
+          "limit": 0.03,
+          "lower": 0.05973191658064852,
+          "n": 1000,
+          "risk": 0.09,
+          "status": "above_limit",
+          "upper": 0.12827770203842304
+        }
+      ],
+      "timestamp": "2026-12-11T00:00:00+00:00"
+    },
+    {
+      "alerts": [
+        {
+          "code": "feature_drift",
+          "subject": "signal",
+          "threshold": 0.2,
+          "value": 0.4821666666666667
+        },
+        {
+          "code": "feature_drift",
+          "subject": "region",
+          "threshold": 0.2,
+          "value": 0.44118398588887536
+        },
+        {
+          "code": "operational_limit",
+          "subject": "accuracy",
+          "threshold": 0.85,
+          "value": 0.713
+        },
+        {
+          "code": "operational_limit",
+          "subject": "latency_p95_ms",
+          "threshold": 150,
+          "value": 275.83377766860826
+        },
+        {
+          "code": "statistical_risk_exceeded",
+          "subject": "error",
+          "threshold": 0.15,
+          "value": 0.287
+        },
+        {
+          "code": "statistical_risk_exceeded",
+          "subject": "service_failure",
+          "threshold": 0.03,
+          "value": 0.102
+        }
+      ],
+      "alpha_allocated": 0.0003205128205128205,
+      "alpha_allocated_to_date": 0.04615384615384616,
+      "alpha_lifetime": 0.05,
+      "batch_id": "window-12",
+      "drift": {
+        "region": {
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.44118398588887536,
+          "kind": "categorical",
+          "missing_increase": 0.0,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "total_variation": 0.33899999999999997,
+          "unseen_rate": 0.339
+        },
+        "signal": {
+          "current_mean": 1.2856915376171218,
+          "current_missing": 0.0,
+          "current_valid": 1000,
+          "distance": 0.4821666666666667,
+          "kind": "numeric",
+          "missing_increase": 0.0,
+          "reference_mean": 0.00018923066685509583,
+          "reference_missing": 0.0,
+          "reference_valid": 1200,
+          "wasserstein": 1.2855023069502665
+        }
+      },
+      "inference_enabled": true,
+      "labeled": true,
+      "look": 12,
+      "model_id": "demo-v1",
+      "n": 1000,
+      "operations": {
+        "latency_mean_ms": 187.6440907723371,
+        "latency_p50_ms": 181.9878559893063,
+        "latency_p95_ms": 275.83377766860826,
+        "latency_p99_ms": 328.3822526593093,
+        "prediction_distribution": {
+          "0": 0.509,
+          "1": 0.491
+        },
+        "service_error_rate": 0.102
+      },
+      "performance": {
+        "accuracy": 0.713,
+        "balanced_accuracy": 0.7129416282642089,
+        "class_counts": [
+          {
+            "label": "0",
+            "n": 504
+          },
+          {
+            "label": "1",
+            "n": 496
+          }
+        ],
+        "cohen_kappa": 0.42591733209582183,
+        "confusion_matrix": [
+          [
+            363,
+            141
+          ],
+          [
+            146,
+            350
+          ]
+        ],
+        "error_rate": 0.287,
+        "labels": [
+          "0",
+          "1"
+        ],
+        "macro_f1": 0.7129514888016075,
+        "macro_precision": 0.7129970110315742,
+        "macro_recall": 0.7129416282642089,
+        "mcc": 0.42593863569520474,
+        "per_class": [
+          {
+            "f1": 0.7166831194471865,
+            "false_negative_rate": 0.27976190476190477,
+            "false_positive_rate": 0.29435483870967744,
+            "label": "0",
+            "npv": 0.7128309572301426,
+            "precision": 0.7131630648330058,
+            "sensitivity": 0.7202380952380952,
+            "specificity": 0.7056451612903226,
+            "support": 504,
+            "youden_j": 0.42588325652841785
+          },
+          {
+            "f1": 0.7092198581560284,
+            "false_negative_rate": 0.29435483870967744,
+            "false_positive_rate": 0.27976190476190477,
+            "label": "1",
+            "npv": 0.7131630648330058,
+            "precision": 0.7128309572301426,
+            "sensitivity": 0.7056451612903226,
+            "specificity": 0.7202380952380952,
+            "support": 496,
+            "youden_j": 0.42588325652841785
+          }
+        ],
+        "weighted_f1": 0.712981341846772
+      },
+      "risks": [
+        {
+          "endpoint": "error",
+          "events": 287,
+          "limit": 0.15,
+          "lower": 0.23480464721514346,
+          "n": 1000,
+          "risk": 0.287,
+          "status": "above_limit",
+          "upper": 0.3434187824611263
+        },
+        {
+          "endpoint": "service_failure",
+          "events": 102,
+          "limit": 0.03,
+          "lower": 0.06937174557167461,
+          "n": 1000,
+          "risk": 0.102,
+          "status": "above_limit",
+          "upper": 0.14256289439963737
+        }
+      ],
+      "timestamp": "2026-12-12T00:00:00+00:00"
+    }
+  ]
+}
